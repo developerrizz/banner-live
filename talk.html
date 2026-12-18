@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<style>
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.slot{position:absolute}
+.slot img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .8s ease}
+.slot img.on{opacity:1}
+#frame{position:absolute;left:0;top:0;width:1920px;height:1080px;display:none}
+.ph{display:none;position:absolute;align-items:center;justify-content:center;font:700 34px 'Malgun Gothic',sans-serif}
+body.pv{background:#2a2a2a}
+body.pv .ph{display:flex}
+#info{display:none;position:fixed;left:16px;top:16px;max-width:560px;background:#fff;color:#222;font:14px/1.6 'Malgun Gothic',sans-serif;padding:12px 16px;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.35);z-index:9}
+body.pv #info{display:block}
+#info b{font-size:15px}
+#info .m{display:inline-block;font-weight:700;padding:1px 8px;border-radius:99px;color:#fff}
+#info small{color:#666}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="ph" id="pptph"></div>
+  <div class="ph" id="camph">카메라 자리</div>
+  <img id="frame" alt="">
+  <div class="slot" id="card"></div>
+  <div class="slot" id="band"></div>
+</div>
+<div id="info">불러오는 중...</div>
+<script>
+const VIEW='talk';
+const SB_URL='https://vgkveugpjlgmlrenciuv.supabase.co', SB_KEY='sb_publishable_TrsHyW1oCPCaCR-2j4obpA_A1zc-i2L';
+const CH=new URLSearchParams(location.search).get('ch')||'now';
+const QM=new URLSearchParams(location.search).get('mode');
+const LAYOUT={
+  talk:{card:[1522,20],cardW:380,band:[0,846],ppt:[0,0,1504,846],cam:[1504,612,416,234],name:'소통 화면'},
+  ppt:{card:[1568,72],cardW:336,band:[0,936],ppt:[16,72,1536,864],cam:[1568,640,336,296],name:'PPT 전용 화면'}
+}[VIEW];
+const POLL_SEC=15;
+const inOBS=!!window.obsstudio;
+if(!inOBS) document.body.classList.add('pv');
+const $=id=>document.getElementById(id);
+function place(el,xy){el.style.left=xy[0]+'px';el.style.top=xy[1]+'px';}
+function box(el,r){el.style.left=r[0]+'px';el.style.top=r[1]+'px';el.style.width=r[2]+'px';el.style.height=r[3]+'px';}
+place($('card'),LAYOUT.card);place($('band'),LAYOUT.band);$('card').style.width=LAYOUT.cardW+'px';$('band').style.width='1920px';
+box($('pptph'),LAYOUT.ppt);$('pptph').style.background='#000';$('pptph').style.color='#555';$('pptph').textContent='PPT 자리 (미리보기에서만 보여요)';
+box($('camph'),LAYOUT.cam);$('camph').style.background='#777';$('camph').style.color='#ddd';$('camph').style.fontSize='24px';
+function fit(){const st=$('stage');if(inOBS){st.style.transform='none';return;}const s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+
+let CFG=null, VER=null, lastCheck=null, lastErr='', timers=[];
+const S={card:{list:[],imgs:[],cur:-1},band:{list:[],imgs:[],cur:-1}};
+let alertF=null, alertImg=null;
+const now=()=>Date.now();
+function mode(){ if(QM==='L'||QM==='S') return QM; if(!CFG) return 'L'; if(CFG.force==='L'||CFG.force==='S') return CFG.force; const t=CFG.priceFrom?new Date(CFG.priceFrom).getTime():Infinity; return now()>=t?'S':'L'; }
+const ok=o=>o&&(o.p==='B'||o.p===mode());
+function loadImg(src){return new Promise(r=>{const im=new Image();im.onload=()=>{im._ok=im.naturalWidth>0;r(im);};im.onerror=()=>{im._ok=false;r(im);};im.src=src;});}
+const bad=a=>a.filter(im=>im&&!im._ok).length;
+let imgErr='';
+// 깜짝 이벤트: 처음에는 이것만(solo), 그 뒤 원래 배너와 번갈아(mix)
+let instKey=null; const INST={card:null,band:null};
+function instPhase(){ const it=CFG&&CFG.instant; if(!it) return null; const n=now(); if(it.until&&n>=new Date(it.until).getTime()) return null; return n<new Date(it.soloUntil||0).getTime()?'solo':'mix'; }
+async function ensureInst(){
+  const it=CFG&&CFG.instant, key=it?it.id:null; if(key===instKey) return; instKey=key;
+  ['card','band'].forEach(k=>{ if(INST[k]){ INST[k].remove(); INST[k]=null; } S[k].showInst=false; });
+  if(it){ const v=it[VIEW]||{}; const got={}; for(const k of ['card','band']){ if(v[k]){ const im=await loadImg(v[k]); if(instKey!==key) return; got[k]=im; } } if(bad(Object.values(got))){ instKey=null; imgErr='깜짝 이벤트 그림을 못 받았어요. 15초 뒤 다시 받아요'; return; } for(const k in got){ got[k].dataset.alert='1'; $(k).appendChild(got[k]); INST[k]=got[k]; } }
+  ['card','band'].forEach(k=>{ S[k].cur=-1; }); tick();
+}
+function instSolo(k){ const ii=INST[k]; if(!ii) return false; const ph=instPhase(); return ph==='solo'||(ph==='mix'&&!S[k].list.some(ok)); }
+function alertOn(){ const al=CFG&&CFG[VIEW]&&CFG[VIEW].alertBand; return !!(al&&al.f&&alertImg&&alertF===al.f&&al.until&&now()<new Date(al.until).getTime()); }
+
+async function build(cfg){
+  const v=cfg[VIEW]||{cards:[],bands:[]};
+  const cards=await Promise.all((v.cards||[]).map(o=>loadImg(o.f)));
+  const bands=await Promise.all((v.bands||[]).map(o=>loadImg(o.f)));
+  let frame=null; if(v.frame) frame=await loadImg(v.frame);
+  const nBad=bad([...cards,...bands,frame].filter(Boolean)); if(nBad){ imgErr=`새 배너 그림 ${nBad}장을 못 받았어요. 지금 배너를 그대로 두고 15초 뒤 다시 받아요`; return false; }
+  const fr=$('frame'); if(frame){fr.src=frame.src;fr.style.display='block';}else{fr.removeAttribute('src');fr.style.display='none';}
+  setSlot('card',v.cards||[],cards); setSlot('band',v.bands||[],bands);
+  timers.forEach(clearInterval); timers=[];
+  timers.push(setInterval(()=>next('card'),(cfg.cardSec||15)*1000));
+  timers.push(setInterval(()=>next('band'),(cfg.bandSec||20)*1000));
+  tick(); return true;
+}
+function setSlot(k,list,imgs){
+  const el=$(k); [...el.querySelectorAll('img:not([data-alert])')].forEach(i=>i.remove());
+  imgs.forEach(im=>el.appendChild(im)); S[k]={list,imgs,cur:-1};
+}
+async function ensureAlert(){
+  const al=CFG&&CFG[VIEW]&&CFG[VIEW].alertBand; const f=al&&al.f||null;
+  if(f===alertF) return; alertF=f;
+  if(alertImg){alertImg.remove();alertImg=null;}
+  if(f){ const im=await loadImg(f); if(alertF!==f) return; if(!im._ok){ alertF=null; imgErr='급한 띠 그림을 못 받았어요. 15초 뒤 다시 받아요'; return; } im.dataset.alert='1'; $('band').appendChild(im); alertImg=im; }
+  tick();
+}
+function show(k,n){ const s=S[k]; s.imgs.forEach(i=>i.classList.remove('on')); if(n>=0&&s.imgs[n]) s.imgs[n].classList.add('on'); s.cur=n; }
+function tick(){
+  ['card','band'].forEach(k=>{
+    const s=S[k];
+    const ii=INST[k];
+    if(CFG&&CFG.hide){ s.imgs.forEach(i=>i.classList.remove('on')); if(alertImg) alertImg.classList.remove('on'); if(ii) ii.classList.remove('on'); s.cur=-1; s.showInst=false; return; }
+    if(k==='band'&&alertOn()){ s.imgs.forEach(i=>i.classList.remove('on')); if(ii) ii.classList.remove('on'); alertImg.classList.add('on'); return; }
+    if(k==='band'&&alertImg) alertImg.classList.remove('on');
+    if(instSolo(k)){ s.imgs.forEach(i=>i.classList.remove('on')); ii.classList.add('on'); s.showInst=true; s.cur=-1; return; }
+    if(ii&&s.showInst&&instPhase()==='mix') return;
+    if(ii) ii.classList.remove('on'); s.showInst=false;
+    if(s.cur<0||!ok(s.list[s.cur])||!s.imgs[s.cur].classList.contains('on')) show(k,s.list.findIndex(ok));
+  });
+  info();
+}
+function next(k){
+  const s=S[k]; if((CFG&&CFG.hide)||(k==='band'&&alertOn())) return;
+  const ii=INST[k]; if(instSolo(k)) return;
+  if(ii&&instPhase()==='mix'&&!s.showInst){ s.showInst=true; s.imgs.forEach(i=>i.classList.remove('on')); ii.classList.add('on'); return; }
+  if(s.showInst){ s.showInst=false; if(ii) ii.classList.remove('on'); let n=s.cur; for(let i=0;i<s.list.length;i++){ n=(n+1)%s.list.length; if(ok(s.list[n])) break; } if(ok(s.list[n])) show(k,n); return; }
+  if(!s.list.length) return;
+  let n=s.cur; for(let i=0;i<s.list.length;i++){ n=(n+1)%s.list.length; if(ok(s.list[n])) break; }
+  if(n!==s.cur&&ok(s.list[n])) show(k,n);
+}
+async function poll(){
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/banner_live?id=eq.${encodeURIComponent(CH)}&select=config`,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
+    if(!r.ok) throw new Error('팀 서버를 못 읽었어요 ('+r.status+')');
+    const rows=await r.json(); lastCheck=new Date(); lastErr='';
+    if(!rows.length){ lastErr='아직 방송에 올린 배너가 없어요'; info(); return; }
+    const cfg=rows[0].config;
+    if(RELOAD===undefined) RELOAD=cfg.reloadAt||null; else if((cfg.reloadAt||null)!==RELOAD){ await ping(); location.reload(); return; }
+    imgErr='';
+    if(cfg.version!==VER){ const prevCfg=CFG; CFG=cfg; if(await build(cfg)) VER=cfg.version; else if(prevCfg&&VER){ CFG={...cfg,version:VER,talk:prevCfg.talk,ppt:prevCfg.ppt}; } } else { CFG=cfg; }
+    await ensureAlert(); await ensureInst();
+    if(imgErr) lastErr=imgErr;
+  }catch(e){ lastErr=e.message; }
+  info(); ping();
+}
+let RELOAD;
+async function ping(){ try{ await fetch(`${SB_URL}/rest/v1/rpc/banner_ping`,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_ch:CH,p_view:VIEW,p_ver:VER||'',p_err:lastErr||'',p_obs:inOBS})}); }catch(e){} }
+function info(){
+  if(inOBS) return;
+  const m=mode(), v=(CFG&&CFG[VIEW])||{};
+  const list=a=>(a||[]).map(o=>`<span style="opacity:${ok(o)?1:.35}">${o.name||''}</span>`).join(' · ');
+  const pf=CFG&&CFG.priceFrom?new Date(CFG.priceFrom).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'없음';
+  const iph=instPhase(), inTxt=iph?`<br><small style="color:#B45309;font-weight:700">깜짝 이벤트: ${CFG.instant.b} (${iph==='solo'?'이것만':'원래 배너와 번갈아'})</small>`:'';
+  const al=v.alertBand, alTxt=inTxt+(alertOn()?`<br><small style="color:#B91C1C;font-weight:700">급한 띠 ${new Date(al.until).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}까지</small>`:'');
+  $('info').innerHTML = CFG ? `<b>${LAYOUT.name} 미리보기</b> · ${CFG.event||''}${CH!=='now'?` <small>(시험 채널 ${CH})</small>`:''}<br>
+  지금 <span class="m" style="background:${CFG.hide?'#6B7280':m==='S'?'#DC2626':'#2563EB'}">${CFG.hide?'배너 숨김':m==='S'?'세일즈 구간':'강의 구간'}</span>
+  ${QM==='L'||QM==='S'?'(시험으로 보려고 이 구간으로 고정)':CFG.force?'(직접 고정)':`세일즈 시작 ${pf}`}${alTxt}<br>
+  <small>카드 ${CFG.cardSec||15}초 · 띠 ${CFG.bandSec||20}초 · ${lastCheck?lastCheck.toLocaleTimeString('ko-KR'):''} 확인, ${POLL_SEC}초마다 새로 읽어요</small><br>
+  <small>카드: ${list(v.cards)}</small><br><small>띠: ${list(v.bands)}</small>
+  ${lastErr?`<br><b style="color:#DC2626">${lastErr}</b>`:''}<br><small>OBS 안에서는 이 안내와 PPT·카메라 자리가 안 보이고 투명해요.</small>` : (lastErr||'불러오는 중...');
+}
+setInterval(tick,1000);
+poll(); setInterval(poll,POLL_SEC*1000);
+</script>
+</body>
+</html>

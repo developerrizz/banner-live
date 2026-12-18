@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="rizz-version" content="1">
+<title>배너 키트 · 라이브 배너 자동화</title>
+<style id="themeCss">
+@font-face{font-family:'Pretendard';font-weight:500;src:url('https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2/Pretendard-Medium.woff2') format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:600;src:url('https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2/Pretendard-SemiBold.woff2') format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:700;src:url('https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2/Pretendard-Bold.woff2') format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:800;src:url('https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2/Pretendard-ExtraBold.woff2') format('woff2')}
+@font-face{font-family:'GmarketSans';font-weight:700;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff')}
+.bk *{box-sizing:border-box;margin:0;padding:0}
+.bk{font-family:'Pretendard',sans-serif;word-break:keep-all}
+.bk em{font-style:normal}
+.band{width:1920px;height:234px;display:flex;align-items:stretch;overflow:hidden}
+.band .lab{width:300px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:72px;letter-spacing:-0.01em;text-align:center;line-height:1.1}
+.band .mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 60px;gap:8px;min-width:0}
+.band .s{font-size:36px;font-weight:600;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden}
+.band .b{font-size:68px;font-weight:800;letter-spacing:-0.025em;line-height:1.12;white-space:nowrap}
+.band .cta{flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:44px 60px 44px 0;padding:0 48px;border-radius:16px;text-align:center}
+.band .cta small{font-size:26px;font-weight:600;opacity:.85}
+.band .cta b{font-size:48px;font-weight:800;letter-spacing:-0.02em}
+.band .q{flex:none;display:flex;align-items:center;padding:0 64px 0 0;font-size:38px;font-weight:700;line-height:1.25;text-align:right}
+.card{width:380px;height:540px;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card .hd{font-size:30px;font-weight:700;padding:26px 34px 0}
+.card .bd{flex:1;display:flex;flex-direction:column;padding:14px 34px 32px}
+.card .was{font-size:28px;font-weight:600;text-decoration:line-through;opacity:.55;margin-top:10px}
+.card .off{display:inline-block;align-self:flex-start;font-size:30px;font-weight:800;padding:6px 14px;border-radius:10px;margin-top:12px}
+.card .lb{font-size:26px;font-weight:600;margin-top:26px}
+.card .big{font-size:60px;font-weight:800;letter-spacing:-0.03em;line-height:1.05;margin-top:4px;white-space:nowrap}
+.card .sm{font-size:25px;font-weight:600;margin-top:10px;opacity:.75}
+.card .ft{margin-top:auto;font-size:26px;font-weight:700;line-height:1.35;padding-top:18px}
+.card .t2{font-size:56px;font-weight:800;letter-spacing:-0.03em;line-height:1.12;margin-top:14px;white-space:nowrap}
+.card ol{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.card li{font-size:30px;font-weight:700;display:flex;gap:14px;align-items:center;letter-spacing:-0.01em}
+.card li i{font-style:normal;flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}
+/* D 화이트 클린 */
+.t-D.band{background:#FFFFFF;color:#0F172A;border-top:1px solid #E2E8F0}
+.t-D .lab span{background:#2563EB;color:#fff;border-radius:999px;padding:12px 38px;font-size:46px;font-weight:800}
+.t-D.slim .lab span{font-size:36px;padding:8px 28px}
+.t-D em{color:#2563EB}
+.t-D .s{color:#64748B}
+.t-D .cta{background:#2563EB;color:#fff;border-radius:999px;padding:0 56px}
+.t-D .q{color:#475569}
+.t-D.band.b2{background:#EEF3FF}
+.t-D.card{background:#FFFFFF;color:#0F172A;border:2px solid #E2E8F0;border-radius:28px}
+.t-D.card .hd{color:#2563EB}
+.t-D.card .off{background:#EEF3FF;color:#2563EB}
+.t-D.card .big em{color:#2563EB}
+.t-D.card li i{background:#EEF3FF;color:#2563EB}
+.t-D.card .ft{color:#475569;border-top:1.5px solid #EEF2F7}
+/* E1 레드·화이트 */
+.t-E.band{background:#FFFFFF;color:#111;border-top:2px solid #111}
+.t-E .mk{width:26px;flex:none;background:#E8221B}
+.t-E .mid{padding-left:56px}
+.t-E .s{color:#E8221B;font-weight:700;display:flex;align-items:center;gap:14px}
+.t-E .s .dot{width:18px;height:18px;border-radius:50%;background:#E8221B;display:inline-block;flex:none}
+.t-E .b{font-size:70px}
+.t-E.slim .b{font-size:62px}
+.t-E em{color:#E8221B}
+.t-E .q{color:#111;border-left:2px solid #111;margin:52px 64px 52px 0;padding:0 0 0 40px;text-align:left}
+.t-E.slim .q{margin:28px 48px 28px 0;padding-left:30px}
+.t-E.band.b2{background:#E8221B;color:#fff;border-top-color:#111}
+.t-E.b2 .mk{background:#fff}
+.t-E.b2 .s{color:rgba(255,255,255,.85)}
+.t-E.b2 em{background:#fff;color:#E8221B;padding:0 14px}
+.t-E.b2 .cta{background:#fff;color:#E8221B;border-radius:0}
+.t-E.card{background:#fff;color:#111;border-radius:0;border:2px solid #111}
+.t-E.card .hd{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;border-bottom:2px solid #111;font-size:28px}
+.t-E.card .hd:after{content:'';width:26px;height:26px;background:#E8221B;flex:none}
+.t-E.card .bd{padding:14px 28px 26px}
+.t-E.card .off{background:#E8221B;color:#fff;border-radius:0}
+.t-E.card .big em,.t-E.card .t2 em{color:#E8221B}
+.t-E.card .ft{border-top:2px solid #111;color:#111}
+.t-E.card ol{gap:0;margin-top:20px}
+.t-E.card li{border-top:1px solid #DDD;padding:12px 0}
+.t-E.card li:last-child{border-bottom:1px solid #DDD}
+.t-E.card li i{width:auto;height:auto;border-radius:0;background:none;color:#E8221B;font-size:32px;min-width:48px;justify-content:flex-start}
+/* G 형광 강조형 */
+.t-G.band{background:#F4F4EF;color:#0A0A0A}
+.t-G .lab{background:#0A0A0A;color:#D4FF3A;font-family:'GmarketSans';font-weight:700}
+.t-G .b{font-family:'GmarketSans';font-weight:700;font-size:66px}
+.t-G.slim .b{font-size:60px}
+.t-G em{background:linear-gradient(transparent 10%,#D4FF3A 10%,#D4FF3A 94%,transparent 94%);padding:0 10px}
+.t-G .s{color:#555}
+.t-G .q{color:#0A0A0A}
+.t-G.band.b2{background:#D4FF3A}
+.t-G.b2 .s{color:#2b2b2b}
+.t-G.b2 em{background:#0A0A0A;color:#D4FF3A}
+.t-G.b2 .cta{background:#0A0A0A;color:#D4FF3A;border-radius:0}
+.t-G.card{background:#0A0A0A;color:#fff;border-radius:18px}
+.t-G.card .hd{color:#D4FF3A;font-family:'GmarketSans';font-weight:700}
+.t-G.card .off{background:#D4FF3A;color:#0A0A0A;border-radius:0}
+.t-G.card .big{font-family:'GmarketSans';font-weight:700;font-size:56px;margin-top:16px;line-height:1.25}
+.t-G.card .big em{background:#D4FF3A;color:#0A0A0A;padding:4px 10px 0}
+.t-G.card .t2{font-family:'GmarketSans';font-weight:700;font-size:56px}
+.t-G.card .t2 em{background:#D4FF3A;color:#0A0A0A;padding:2px 10px 0}
+.t-G.card li i{background:#D4FF3A;color:#0A0A0A}
+.t-G.card .ft{border-top:1px solid #333;color:#fff}
+.t-G.card.g2{background:#D4FF3A;color:#0A0A0A}
+.t-G.card.g2 .hd{color:#0A0A0A}
+.t-G.card.g2 .t2 em{background:#0A0A0A;color:#D4FF3A}
+.t-G.card.g2 li i{background:#0A0A0A;color:#D4FF3A}
+.t-G.card.g2 .ft{border-top:2px solid #0A0A0A;color:#0A0A0A}
+/* PPT 전용 화면용 얇은 띠 1920x136: 12/15 PPT 전용처럼 색 덩어리·라벨·버튼 없이 틀 바탕 위에 글자만 */
+.band.slim{height:136px;background:transparent!important;border:0!important;align-items:center}
+.band.slim .mid{padding:0 48px;gap:4px}
+.band.slim .s{display:block;font-size:24px;font-weight:600;opacity:.72}
+.band.slim .b{font-size:54px;font-family:'Pretendard';font-weight:800}
+.band.slim .q1{flex:none;padding-right:48px;font-size:24px;font-weight:600;opacity:.72;white-space:nowrap}
+.slim.t-D{color:#0F172A}.slim.t-D .s{color:#0F172A}.slim.t-D em{color:#2563EB;background:none;padding:0}
+.slim.t-E{color:#111}.slim.t-E .s{color:#111}.slim.t-E em{color:#E8221B;background:none;padding:0}
+.slim.t-G{color:#fff}.slim.t-G .s{color:#fff}.slim.t-G em{color:#D4FF3A;background:none;padding:0}
+</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F3F4F6;font-family:'Pretendard','Malgun Gothic',sans-serif;color:#111827;word-break:keep-all;font-size:14px}
+button,input,select,textarea{font:inherit}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #E5E7EB;display:flex;align-items:center;gap:14px;padding:10px 22px}
+.top h1{font-size:18px;font-weight:800;letter-spacing:-0.02em;margin:0}
+.nav{display:flex;gap:4px;margin-left:8px;flex-wrap:wrap}
+.nav button{font-size:14px;font-weight:700;border:0;background:transparent;color:#6B7280;padding:8px 12px;border-radius:10px;cursor:pointer}
+.nav button.on{background:#111827;color:#fff}
+.nav button.ctl{color:#B91C1C}
+.nav button.ctl.on{background:#B91C1C;color:#fff}
+.who{margin-left:auto;font-size:12px;color:#6B7280;text-align:right;line-height:1.5}
+.who b{color:#111827}
+.ld{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9CA3AF;margin-right:4px;vertical-align:1px}
+.ld.ok{background:#16A34A}.ld.warn{background:#F59E0B}.ld.err{background:#DC2626}
+.view{display:none;padding:20px 22px 80px;max-width:1440px;margin:0 auto}
+.view.on{display:block}
+h2{font-size:21px;font-weight:800;letter-spacing:-0.02em;margin:0 0 4px}
+.sub{font-size:13px;color:#6B7280;margin:0 0 16px;line-height:1.6}
+.btn{font-size:14px;font-weight:700;border:1px solid #D1D5DB;background:#fff;color:#111827;padding:8px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#111827}
+.btn.pri{background:#111827;color:#fff;border-color:#111827}
+.btn.red{background:#DC2626;color:#fff;border-color:#DC2626}
+.btn.sm{font-size:12px;padding:5px 10px;border-radius:8px}
+.btn.on{background:#111827;color:#fff;border-color:#111827}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+.box{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px}
+.box h3{font-size:15px;font-weight:800;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.f label{font-size:12px;font-weight:700;color:#4B5563}
+.f input,.f select,.f textarea{font-size:14px;border:1px solid #D1D5DB;border-radius:8px;padding:8px 10px;background:#fff;color:#111827;width:100%}
+.f textarea{min-height:70px;resize:vertical;line-height:1.5}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid #2563EB;border-color:transparent}
+.hint{font-size:12px;color:#6B7280;line-height:1.5}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.c3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.evs{display:flex;flex-direction:column;gap:8px}
+.ev{border:1px solid #E5E7EB;border-radius:12px;padding:10px 12px;cursor:pointer;background:#fff}
+.ev:hover{border-color:#111827}
+.ev.on{border-color:#111827;box-shadow:0 0 0 1px #111827}
+.ev b{font-size:14px;display:block}
+.ev small{font-size:12px;color:#6B7280}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:#F3F4F6;color:#4B5563;margin-left:4px}
+.tag.live{background:#FEE2E2;color:#B91C1C}
+.drop{border:2px dashed #D1D5DB;border-radius:12px;padding:18px;text-align:center;color:#6B7280;cursor:pointer;background:#FAFAFA}
+.drop.over{border-color:#2563EB;background:#EFF6FF}
+.drop b{color:#111827}
+.themes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.th{border:2px solid #E5E7EB;border-radius:12px;padding:8px;cursor:pointer;background:#fff;text-align:left}
+.th.on{border-color:#111827}
+.th b{display:block;font-size:12px;margin-top:6px}
+.sw{display:flex;gap:3px}.sw i{width:16px;height:16px;border-radius:4px;border:1px solid rgba(0,0,0,.12)}
+.calc{background:#F9FAFB;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.7}
+.calc b{font-size:15px}
+.checks{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.checks div{display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.checks i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:6px}
+.ok i{background:#16A34A}.warn i{background:#F59E0B}.err i{background:#DC2626}
+.sum{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.sum.ok{background:#DCFCE7;color:#166534}.sum.warn{background:#FEF3C7;color:#92400E}.sum.err{background:#FEE2E2;color:#991B1B}
+.pv{overflow:hidden;position:relative;border-radius:6px;flex:none}
+.pv>div{transform-origin:0 0;position:absolute;left:0;top:0}
+.chk-bg{background:repeating-conic-gradient(#E5E7EB 0% 25%,#fff 0% 50%) 0 0/16px 16px}
+.slot{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px;margin-bottom:14px}
+.slot h3{font-size:15px;font-weight:800;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.when{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+.when.L{background:#DBEAFE;color:#1E40AF}.when.S{background:#FEE2E2;color:#991B1B}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opts.card3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{border:2px solid #E5E7EB;border-radius:12px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:#fff;text-align:left}
+.opt.on{border-color:#2563EB;box-shadow:0 0 0 2px #BFDBFE}
+.opt .an{font-size:12px;font-weight:800}
+.opt .why{font-size:12px;color:#6B7280;line-height:1.45}
+.opt.cardopt{flex-direction:row;align-items:flex-start}
+.edit{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;background:#F9FAFB;border-radius:10px;padding:10px}
+.edit .f{margin:0}
+.scr-tabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.scr-tabs button{font-size:12px;font-weight:700;border:1px solid #E5E7EB;background:#fff;padding:6px 12px;border-radius:99px;cursor:pointer;color:#4B5563}
+.scr-tabs button.on{background:#111827;color:#fff;border-color:#111827}
+.pieces{display:flex;flex-direction:column;gap:12px}
+.piece{display:flex;gap:12px;align-items:flex-start;border-top:1px solid #F3F4F6;padding-top:12px}
+.piece:first-child{border-top:0;padding-top:0}
+.piece .nm{width:150px;flex:none;font-size:13px;font-weight:700;line-height:1.5}
+.piece .nm small{display:block;font-weight:600;color:#6B7280}
+.links{display:flex;flex-direction:column;gap:6px}
+.link{display:flex;gap:8px;align-items:center;background:#F9FAFB;border-radius:10px;padding:8px 10px}
+.link code{flex:1;font-size:12px;word-break:break-all}
+.ctl-big{display:flex;gap:8px;flex-wrap:wrap}
+.ctl-big .btn{font-size:15px;padding:12px 18px}
+.state{font-size:15px;line-height:1.8}
+.state .m{display:inline-block;font-weight:800;padding:2px 12px;border-radius:99px;color:#fff}
+.busy{position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:60;display:none;align-items:center;justify-content:center}
+.busy.on{display:flex}
+.busy div{background:#fff;border-radius:16px;padding:22px 28px;font-size:15px;font-weight:700;max-width:420px;text-align:center;line-height:1.6}
+.busy small{display:block;font-weight:600;color:#6B7280;margin-top:6px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;font-size:14px;font-weight:600;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:70;max-width:80vw}
+.toast.on{opacity:1}
+#stage{position:fixed;left:-40000px;top:0}
+#stage2{position:fixed;left:-40000px;top:4000px}
+.modal{position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:70;display:none;align-items:center;justify-content:center}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:16px;padding:22px 24px;max-width:480px;width:calc(100% - 32px);font-size:14px;line-height:1.6;max-height:90vh;overflow:auto}
+.mbox p{margin:6px 0 0;color:#4B5563}
+.mbox .f{margin-top:10px}
+#mBtns{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+#mBtns .btn{width:100%;text-align:left;padding:10px 14px;white-space:normal}
+#mBtns .btn small{display:block;font-weight:500;opacity:.8;font-size:12px}
+.when.B{background:#EDE9FE;color:#5B21B6}
+.inst .f{margin:0 0 10px}.inst .ex{display:block;font-size:11px;color:#6B7280;margin-top:3px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.chips .pre{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;border:1px solid #D1D5DB;background:#fff;border-radius:8px;padding:5px 6px 5px 10px;cursor:pointer}
+.chips .pre i{font-style:normal;color:#9CA3AF;padding:0 4px;border-radius:4px}.chips .pre i:hover{background:#F3F4F6;color:#111}
+#inPv{margin:4px 0 6px}
+.onbox{margin-top:10px;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:10px 12px;font-size:14px}
+.onbox small{display:block;color:#4B5563;font-size:12px;margin-top:2px}
+.onbox .btn{font-size:15px;padding:10px 18px}
+#inMore{margin-top:12px}#inMore summary{cursor:pointer;font-size:13px;font-weight:700;color:#4B5563}
+.morebox{margin-top:10px;background:#F9FAFB;border-radius:10px;padding:12px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mini .cap{font-size:12px;font-weight:700;color:#4B5563;margin-bottom:4px}
+#stage .pc{margin-bottom:40px}
+.login{position:fixed;inset:0;background:#F3F4F6;z-index:80;display:flex;align-items:center;justify-content:center}
+.login .box{width:380px}
+.conn{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:13px}
+.conn .c{display:flex;align-items:center;gap:8px;background:#F9FAFB;border-radius:8px;padding:6px 10px}
+.conn .dot{width:9px;height:9px;border-radius:99px;flex:none}
+.ctl-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+@media (max-width:820px){
+  .top{flex-wrap:wrap;padding:8px 12px;gap:6px}
+  .nav{order:3;width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto}
+  .nav button{white-space:nowrap;padding:7px 10px}
+  .view{padding:14px 12px 80px}
+  .grid2{grid-template-columns:minmax(0,1fr)!important}
+  .grid2>*{min-width:0}
+  .mini{grid-template-columns:minmax(0,1fr)}
+  .c3,.themes{grid-template-columns:1fr 1fr}
+  .opts,.opts.card3{grid-template-columns:minmax(0,1fr)}
+  .link{flex-wrap:wrap}.link code{width:100%;overflow-wrap:anywhere;order:3}
+  .ctl-big .btn{flex:1 1 100%}
+  .login .box{width:calc(100vw - 24px)}
+  #v-copy .pv[style*="width:380px"]{zoom:.8}
+}
+.empty{font-size:13px;color:#6B7280;padding:24px;text-align:center;border:1px dashed #D1D5DB;border-radius:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;background:#F3F4F6;border-radius:99px;padding:3px 10px}
+details summary{cursor:pointer;font-size:12px;color:#6B7280}
+pre.raw{white-space:pre-wrap;font-size:11px;background:#F9FAFB;padding:8px;border-radius:8px;max-height:200px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="login" id="login" style="display:none">
+  <div class="box">
+    <h3>배너 키트 들어가기</h3>
+    <p class="hint" style="margin:0 0 12px">업무 위젯과 같은 팀 코드로 들어가요. 한 번 들어가면 이 브라우저에서는 다시 묻지 않아요.</p>
+    <div class="f"><label>내 이름</label><select id="lgName"><option>경은</option><option>연주</option><option>예은</option><option value="_">직접 입력</option></select><input id="lgName2" placeholder="이름" style="display:none;margin-top:4px"></div>
+    <div class="f"><label>팀 코드</label><input id="lgCode" type="password" autocomplete="off"></div>
+    <div class="row"><button class="btn pri" id="lgGo">들어가기</button><span class="hint" id="lgMsg"></span></div>
+  </div>
+</div>
+
+<div class="top">
+  <h1>배너 키트</h1>
+  <div class="nav" id="nav">
+    <button data-v="ev" class="on">1 행사</button>
+    <button data-v="facts">2 정리·대조</button>
+    <button data-v="copy">3 문구 고르기</button>
+    <button data-v="pub">4 미리보기·방송에 올리기</button>
+    <button data-v="ctl" class="ctl">방송 조종판</button>
+  </div>
+  <div class="who" id="who"></div>
+</div>
+
+<!-- 1 행사 -->
+<div class="view on" id="v-ev">
+  <div class="grid2">
+    <div class="box">
+      <h3>행사 목록 <button class="btn sm pri" id="btnNew" style="margin-left:auto">+ 새 행사</button></h3>
+      <div class="evs" id="evList"><div class="empty">불러오는 중...</div></div>
+    </div>
+    <div class="box" id="evForm">
+      <h3>행사 정보 <span class="hint" id="saveState" style="margin-left:auto"></span></h3>
+      <div class="f"><label>행사 이름 (목록에 보이는 이름)</label><input data-k="name" placeholder="예: 12/22 리육프 웨비나"></div>
+      <div class="c3">
+        <div class="f"><label>날짜</label><input type="date" data-k="date"></div>
+        <div class="f"><label>시작 시간</label><input type="time" data-k="time"></div>
+        <div class="f"><label>행사 종류</label><select data-k="kind"><option>무료 라이브</option><option>무료 특강</option><option>무료 클래스</option><option>웨비나</option></select></div>
+      </div>
+      <div class="c2">
+        <div class="f"><label>세일즈 시작 시각 (이때부터 가격 배너)</label><input type="time" data-k="salesAt"></div>
+        <div class="f"><label>&nbsp;</label><span class="hint" id="dateOut"></span></div>
+      </div>
+      <div class="f"><label>디자인 테마</label><div class="themes" id="themePick"></div></div>
+      <div class="f"><label>PPT 파일 (칸바에서 PDF로 받아 올리기)</label>
+        <div class="drop" id="drop"><b>PDF를 여기에 끌어다 놓거나 눌러서 고르기</b><br><span id="pdfInfo">아직 없어요</span></div>
+        <input type="file" id="pdfFile" accept="application/pdf" style="display:none">
+      </div>
+      <div class="f"><label>추가 자료 (슬랙 공지, 홈페이지 가격, 바뀐 가격 등 붙여넣기)</label><textarea data-k="notes" placeholder="예: 12/15 19:42 슬랙 - 정가 10만 원 인상, 할인 링크 15만 원 할인 → 4,972,000원"></textarea></div>
+      <div class="row">
+        <button class="btn pri" id="btnFacts">AI로 정리하기 →</button>
+        <button class="btn" id="btnManual">AI 없이 직접 넣기</button>
+        <button class="btn sm" id="btnCopyEv" style="margin-left:auto">이 행사 복사</button>
+        <button class="btn sm" id="btnDelEv" style="color:#B91C1C">삭제</button>
+      </div>
+      <p class="hint" style="margin-top:8px">칸바 링크는 로그인이 필요해서 앱이 바로 못 읽어요. 칸바에서 공유 → 다운로드 → PDF 표준으로 받아 올려 주세요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2 정리·대조 -->
+<div class="view" id="v-facts">
+  <h2>정리·대조</h2>
+  <p class="sub">AI가 PPT와 추가 자료에서 뽑은 값이에요. 틀린 값은 여기서 고치면 배너에 그대로 들어가요. 월 금액과 요일은 앱이 직접 계산해요.</p>
+  <div class="grid2" style="grid-template-columns:440px 1fr">
+    <div class="box" id="factForm">
+      <h3>배너에 들어갈 값</h3>
+      <div class="c2">
+        <div class="f"><label>제목</label><input data-f="title"></div>
+        <div class="f"><label>강조 단어 (제목 안 한 단어)</label><input data-f="emph"></div>
+      </div>
+      <div class="c3">
+        <div class="f"><label>정가 (원)</label><input data-f="list" inputmode="numeric"></div>
+        <div class="f"><label>할인 금액 (원)</label><input data-f="disc" inputmode="numeric"></div>
+        <div class="f"><label>할부 개월</label><input data-f="months" inputmode="numeric"></div>
+      </div>
+      <div class="c2">
+        <div class="f"><label>할인 이름</label><input data-f="discName" placeholder="라이브 전용"></div>
+        <div class="f"><label>&nbsp;</label><label class="row" style="font-size:13px;font-weight:600"><input type="checkbox" data-f="muija" style="width:auto"> 무이자 할부</label></div>
+      </div>
+      <div class="calc" id="calcOut"></div>
+      <div class="f" style="margin-top:10px"><label>가격 카드 아래 한 줄</label><input data-f="note" placeholder="수강료는 매일 오전 10시에 올라요"></div>
+      <div class="f"><label>가격 출처 (어디서 언제 확인했는지)</label><input data-f="src"></div>
+      <div class="f"><label>PPT에서 찾은 혜택 (한 줄에 하나)</label><textarea data-f="benefits"></textarea></div>
+      <div class="f"><label>오늘 강의 순서 (한 줄에 하나)</label><textarea data-f="chapters"></textarea></div>
+      <div class="f"><label>일정 (튜토리얼·OT 등, 한 줄에 하나)</label><textarea data-f="schedule"></textarea></div>
+      <button class="btn pri" id="btnCopyAI">문구 추천받기 →</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="box"><h3>대조 결과 <span class="sum" id="factSum"></span></h3><div class="checks" id="factChecks"></div></div>
+      <div class="box"><h3>PPT에서 찾은 금액</h3><div class="checks" id="amtList"></div>
+        <details style="margin-top:10px"><summary>AI 답 원문 보기</summary><pre class="raw" id="rawFacts"></pre></details></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 문구 고르기 -->
+<div class="view" id="v-copy">
+  <div class="row" style="margin-bottom:6px"><h2>문구 고르기</h2><button class="btn sm" id="btnAddX" style="margin-left:auto">+ 카드·띠 추가</button><button class="btn sm" id="btnReCopy">전부 다시 추천</button></div>
+  <p class="sub">칸마다 3안 중 하나를 누르고, 아래 칸에서 글자를 바로 고칠 수 있어요. 강의 구간 배너에는 가격이 나오지 않아요.</p>
+  <div id="slots"></div>
+  <div class="row"><button class="btn pri" id="btnToPub">미리보기로 →</button></div>
+</div>
+
+<!-- 4 미리보기·방송 -->
+<div class="view" id="v-pub">
+  <div class="grid2" style="grid-template-columns:1fr 400px">
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="box"><h3>방송 화면 미리보기</h3>
+        <div class="scr-tabs" id="scrTabs"><button data-s="talkL" class="on">소통 · 강의 구간</button><button data-s="talkS">소통 · 세일즈 구간</button><button data-s="pptL">PPT 전용 · 강의 구간</button><button data-s="pptS">PPT 전용 · 세일즈 구간</button></div>
+        <div id="scrPv"></div>
+        <p class="hint" style="margin-top:8px">세일즈 구간에서는 카드 15초, 띠 20초마다 차례로 바뀌어요. 미리보기는 그중 첫 장이에요.</p>
+      </div>
+      <div class="box"><h3>배너 낱장 <span class="hint">PNG로 받기도 돼요</span></h3><div class="pieces" id="pieces"></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="box"><h3>자동 점검 <span class="sum" id="chkSum"></span></h3><div class="checks" id="checks"></div></div>
+      <div class="box"><h3>방송에 올리기</h3>
+        <p class="hint" style="margin:0 0 10px">먼저 시험 화면에 올려 실제 방송 화면 그대로 확인한 다음, 방송에 반영해요. 시험 화면은 OBS에 안 나가요.</p>
+        <button class="btn pri" id="btnPrev" style="width:100%;padding:12px">① 시험 화면으로 먼저 보기</button>
+        <div id="prevLinks" style="margin-top:10px"></div>
+        <button class="btn red" id="btnGoLive" style="width:100%;padding:12px;margin-top:10px" disabled>② 이대로 방송에 반영</button>
+        <p class="hint" id="pubState" style="margin-top:8px"></p>
+        <button class="btn sm" id="btnPub">시험 없이 바로 방송에 올리기 (급할 때)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 조종판 -->
+<div class="view" id="v-ctl">
+  <h2>방송 조종판</h2>
+  <p class="sub">여기서 누르면 OBS 화면이 30초 안에 바뀌어요. 방송 컴퓨터에서 아무것도 안 해도 돼요.</p>
+  <div class="grid2" style="grid-template-columns:1fr 1fr">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="box"><h3>지금 방송 화면 <button class="btn sm" id="btnCtlRe" style="margin-left:auto">새로고침</button></h3><div class="state" id="ctlState">불러오는 중...</div>
+        <div class="scr-tabs" id="ctlTabs" style="margin-top:10px"><button data-ct="cfg" class="on">배너 설정 그림</button><button data-ct="yt">실제 유튜브 화면</button></div>
+        <div class="mini" id="ctlMini"></div>
+        <div id="ctlYt" style="display:none">
+          <div class="row" style="flex-wrap:nowrap"><input id="ytUrl" placeholder="유튜브 라이브 주소 붙여넣기 (youtube.com/live/…, youtu.be/…)" style="flex:1;min-width:0;border:1px solid #D1D5DB;border-radius:8px;padding:8px 10px;font-size:13px"><button class="btn sm" id="ytSet">넣기</button><button class="btn sm" id="ytClear">빼기</button></div>
+          <div id="ytBox" style="margin-top:10px"></div>
+          <p class="hint" id="ytMsg" style="margin-top:6px"></p>
+        </div><p class="hint" id="ctlRot" style="margin-top:6px"></p>
+        <div class="conn" id="ctlConn"></div>
+        <div class="ctl-tools"><button class="btn sm" id="ctlUndo" disabled>직전 방송으로 되돌리기</button><button class="btn sm" id="ctlReload">방송 화면 새로고침</button></div>
+        <p class="hint" style="margin-top:4px">잘못 올렸으면 "되돌리기", OBS 화면이 멈춘 것 같으면 "방송 화면 새로고침"을 눌러요. 방송 컴퓨터는 안 만져도 돼요.</p></div>
+      <div class="box"><h3>구간</h3>
+        <div class="ctl-big"><button class="btn" data-force="auto">자동 (시각 따라)</button><button class="btn" data-force="L">강의 구간으로 고정</button><button class="btn" data-force="S">세일즈 구간으로 고정</button></div>
+        <div class="row" style="margin-top:12px"><span class="hint">세일즈 시작 시각</span><input type="datetime-local" id="ctlFrom" style="border:1px solid #D1D5DB;border-radius:8px;padding:6px 8px"><button class="btn sm" id="ctlFromSet">바꾸기</button></div>
+      </div>
+      <div class="box"><h3>배너 보이기</h3><div class="ctl-big"><button class="btn" id="ctlHide">배너 전부 숨기기</button><button class="btn" id="ctlShow">다시 보이기</button></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="box inst" id="instBox"><h3>깜짝 이벤트 띄우기 <span class="hint">진행자가 갑자기 말한 이벤트를 바로 방송에</span></h3>
+        <div class="chips" id="instPre"></div>
+        <div class="f"><label>무엇을 알릴까요</label><input id="inB" maxlength="30" placeholder="예: 노트북 1분께 드려요"><small class="ex">진행자가 말한 그대로 한 줄. 14자 안팎이 잘 읽혀요</small></div>
+        <div class="f"><label>참여 방법 <span class="hint">(없으면 비워 두세요)</span></label><input id="inS" maxlength="60" placeholder="예: 채팅 참여, 끝까지 시청, 방송 끝에 추첨"><small class="ex">쉼표로 나누면 카드에 1·2·3 줄로 들어가요</small></div>
+        <div id="inPv"></div>
+        <p class="hint" id="inMsg"></p>
+        <button class="btn red" id="inGo" style="width:100%;padding:12px;font-size:15px">방송에 띄우기</button>
+        <div id="inOn"></div>
+        <details id="inMore"><summary>더 정하기</summary>
+          <div class="morebox">
+            <div class="f"><label>무엇을 띄울까요</label><select id="inShow"><option value="both">띠 + 카드</option><option value="band">띠만</option><option value="card">카드만</option></select></div>
+            <div class="f"><label>처음에 이것만 보여 줄 시간</label><select id="inSolo"><option value="0">바로 원래 배너와 번갈아</option><option value="5" selected>5분</option><option value="10">10분</option><option value="-1">끌 때까지 이것만</option></select><small class="ex">그 뒤에는 원래 배너와 번갈아 나와요</small></div>
+            <div class="f"><label>끝나는 때</label><select id="inUntil"><option value="0" selected>끄기를 누를 때까지</option><option value="10">10분 뒤 자동으로 꺼짐</option><option value="30">30분 뒤 자동으로 꺼짐</option></select></div>
+            <div class="f"><label>강조할 단어 (선택, 무엇을 알릴까요 안의 단어)</label><input id="inE" placeholder="예: 노트북"></div>
+            <button class="btn" id="inSave">자주 쓰는 것에 저장</button>
+            <div class="f" style="margin-top:14px;border-top:1px solid #E5E7EB;padding-top:12px"><label>만들어 둔 띠 잠깐 띄우기</label>
+              <div class="row"><select id="alBand" style="border:1px solid #D1D5DB;border-radius:8px;padding:8px"></select><select id="alMin" style="border:1px solid #D1D5DB;border-radius:8px;padding:8px"><option>5</option><option selected>10</option><option>20</option><option>30</option></select><span class="hint">분 동안</span><button class="btn pri" id="alOn">띄우기</button><button class="btn" id="alOff">끄기</button></div>
+              <small class="ex">그 시간 동안 아래 띠 자리에 이 띠만 나와요. PPT 전용 화면에는 같은 자리의 PPT 띠가 떠요.</small></div>
+          </div>
+        </details>
+      </div>
+      <div class="box"><h3>OBS에 넣을 링크 (한 번만 넣으면 계속 써요)</h3><div class="links" id="obsLinks"></div>
+        <p class="hint" style="margin-top:8px">OBS → 소스 추가 → 브라우저 → URL에 붙여넣기, 너비 1920, 높이 1080. 브라우저로 열면 미리보기가 보여요.</p></div>
+    </div>
+  </div>
+</div>
+
+<div id="stage" class="bk"></div>
+<div id="stage2" class="bk"></div>
+<div class="modal" id="modal"><div class="mbox"><div id="mBody"></div><div id="mBtns"></div></div></div>
+<div class="busy" id="busy"><div id="busyMsg"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script>
+const SB_URL='https://vgkveugpjlgmlrenciuv.supabase.co', SB_KEY='sb_publishable_TrsHyW1oCPCaCR-2j4obpA_A1zc-i2L';
+const BK = window.__BK || {};
+const CH = BK.ch || new URLSearchParams(location.search).get('ch') || 'now';
+const BUCKET='banner-live';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=s=>{const n=parseInt(String(s??'').replace(/[^0-9]/g,''),10);return isNaN(n)?0:n;};
+const won=n=>(n||0).toLocaleString('ko-KR')+'원';
+const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),Math.max(2600,String(m).length*90));};
+function choose(html,btns){ return new Promise(res=>{ $('#mBody').innerHTML=html; $('#mBtns').innerHTML=btns.map(([v,t,cls,sub])=>`<button class="btn ${cls||''}" data-mv="${v}">${t}${sub?`<small>${sub}</small>`:''}</button>`).join(''); $('#modal').classList.add('on'); const first=$('#mBody input,#mBody textarea'); if(first) setTimeout(()=>first.focus(),50);
+  $('#mBtns').onclick=e=>{ const b=e.target.closest('[data-mv]'); if(!b) return; const out={}; $$('#mBody [name]').forEach(el=>{ if(el.type==='radio'){ if(el.checked) out[el.name]=el.value; } else out[el.name]=el.value; }); choose.form=out; $('#modal').classList.remove('on'); res(b.dataset.mv); }; }); }
+const busy=(m,s)=>{ if(!m){$('#busy').classList.remove('on');return;} $('#busyMsg').innerHTML=esc(m)+(s?`<small>${esc(s)}</small>`:''); $('#busy').classList.add('on'); };
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+const THEMES={
+  D:{name:'D 화이트 클린',sw:['#FFFFFF','#0F172A','#2563EB'],round:true,cls:'D'},
+  E1:{name:'E1 레드·화이트',sw:['#FFFFFF','#E8221B','#111111'],round:false,cls:'E'},
+  G:{name:'G 형광 강조형',sw:['#F4F4EF','#D4FF3A','#0A0A0A'],round:true,cls:'G'}
+};
+const SLOTS={
+  bandA:{nm:'본론 띠',p:'L',type:'band',fields:[['s','작은 글'],['b','큰 글'],['emph','강조 단어'],['q','오른쪽 짧은 말']]},
+  cardT:{nm:'예고 카드',p:'L',type:'card',fields:[['hd','머리말'],['l1','큰 글 첫 줄'],['l2','큰 글 둘째 줄 (강조)'],['items','목록 3개'],['ft','아래 한 줄']]},
+  bandB:{nm:'가격 띠',p:'S',type:'band',fields:[['s','작은 글'],['b','큰 글'],['emph','강조 단어'],['cta1','버튼 위 작은 글'],['cta2','버튼 글']]},
+  bandC:{nm:'상담 띠',p:'S',type:'band',fields:[['s','작은 글'],['b','큰 글'],['emph','강조 단어'],['q','오른쪽 짧은 말']]},
+  cardBen:{nm:'혜택 카드',p:'S',type:'card',fields:[['hd','머리말'],['l1','큰 글 첫 줄'],['l2','큰 글 둘째 줄 (강조)'],['items','목록 3개'],['ft','아래 한 줄']]},
+  cardCall:{nm:'상담 카드',p:'S',type:'card',fields:[['hd','머리말'],['l1','큰 글 첫 줄'],['l2','큰 글 둘째 줄 (강조)'],['items','목록 3개'],['ft','아래 한 줄']]},
+  pptA:{nm:'PPT 띠 (강의)',p:'L',type:'pband',piece:'bandA_s',fields:[['s','작은 글'],['b','큰 글'],['emph','강조 단어'],['q','오른쪽 짧은 말']]},
+  pptB:{nm:'PPT 띠 (세일즈 1)',p:'S',type:'pband',piece:'bandB_s',fields:[['s','작은 글'],['b','큰 글'],['emph','강조 단어'],['q','오른쪽 짧은 말']]},
+  pptC:{nm:'PPT 띠 (세일즈 2)',p:'S',type:'pband',piece:'bandC_s',fields:[['s','작은 글'],['b','큰 글'],['emph','강조 단어'],['q','오른쪽 짧은 말']]}
+};
+const SLOT_ORDER=['bandA','pptA','cardT','bandB','bandC','pptB','pptC','cardBen','cardCall'];
+const slotPiece=k=>SLOTS[k]&&SLOTS[k].piece||k;
+const EXF={card:[['hd','머리말'],['l1','큰 글 첫 줄'],['l2','큰 글 둘째 줄 (강조)'],['items','목록 3개'],['ft','아래 한 줄']],band:[['s','작은 글'],['b','큰 글'],['emph','강조 단어'],['q','오른쪽 짧은 말']]};
+const PNAME={L:'강의 구간',S:'세일즈 구간',B:'두 구간 모두'};
+const exOf=k=>(EV&&EV.data.extras||[]).find(x=>x.id===k);
+function slotDef(k){ if(SLOTS[k]) return SLOTS[k]; const x=exOf(k); return x?{nm:x.nm,p:x.p,type:x.type,fields:EXF[x.type],extra:true,hint:x.hint}:null; }
+function slotKeys(){ return [...SLOT_ORDER,...(EV?EV.data.extras||[]:[]).map(x=>x.id)]; }
+function pieceList(){ const L=[...PIECES]; (EV?EV.data.extras||[]:[]).forEach(x=>{ if(x.type==='card') L.push([x.id,x.nm,x.p,380,540]); else { L.push([x.id,x.nm,x.p,1920,234]); L.push([x.id+'_s',x.nm+' (PPT)',x.p,1920,136]); } }); return L; }
+const isCardPiece=k=>k.startsWith('card')||!!(exOf(k)&&exOf(k).type==='card');
+const AUTO_S={bandA:'날짜·시각',bandB:'할인가·월 금액'};
+const PIECES=[
+  ['cardT','예고 카드','L',380,540],['cardP','가격 카드','S',380,540],['cardBen','혜택 카드','S',380,540],['cardCall','상담 카드','S',380,540],
+  ['bandA','본론 띠','L',1920,234],['bandB','가격 띠','S',1920,234],['bandC','상담 띠','S',1920,234],
+  ['bandA_s','PPT 띠 (강의)','L',1920,136],['bandB_s','PPT 띠 (세일즈 1)','S',1920,136],['bandC_s','PPT 띠 (세일즈 2)','S',1920,136],
+  ['frame','PPT 전용 틀','B',1920,1080]
+];
+const DEF={name:'새 행사',date:'',time:'20:00',kind:'무료 라이브',salesAt:'22:00',theme:'D',notes:'',pdfName:'',pdfPages:0,srcText:'',
+  facts:{title:'',emph:'',list:'',disc:'',months:'12',discName:'라이브 전용',muija:true,note:'수강료는 매일 오전 10시에 올라요',src:'',benefits:'',chapters:'',schedule:'',cta1:'',cta2:''},
+  found:{amounts:[],cautions:[]},opts:{},pick:{},copy:{},pub:null,rawFacts:'',rawCopy:'',edited:{},factsEd:{},extras:[],snap:null,pv:null};
+
+// ---------- 날짜·금액 ----------
+const WD='일월화수목금토';
+function timeLabel(t){ if(!t) return ''; const [h,m]=t.split(':').map(Number); const p=h<6?'새벽':h<12?'오전':h===12?'낮':h<18?'오후':h<22?'저녁':'밤'; return `${p} ${h%12||12}시${m?` ${m}분`:''}`; }
+function dateParts(ds){ if(!ds) return null; const [y,mo,d]=ds.split('-').map(Number); return {y,mo,d,w:WD[new Date(y,mo-1,d).getDay()]}; }
+function discStr(n){ return n%10000===0&&n>0?`${(n/10000).toLocaleString('ko-KR')}만 원`:won(n); }
+function twoLine(s){ s=String(s??'').trim(); const w=s.split(/\s+/); if(w.length<2) return esc(s); let best=1,bd=1e9; for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' ').length,b=w.slice(i).join(' ').length; if(Math.abs(a-b)<bd){bd=Math.abs(a-b);best=i;}} return esc(w.slice(0,best).join(' '))+'<br>'+esc(w.slice(best).join(' ')); }
+function priceFromISO(d){ if(!d.date||!d.salesAt) return null; const base=new Date(`${d.date}T${d.salesAt}:00+09:00`); if(d.time && d.salesAt<d.time) base.setDate(base.getDate()+1); return base.toISOString(); }
+function derive(d){
+  const f={...DEF.facts,...(d.facts||{})}; const dp=dateParts(d.date);
+  const dateLabel=dp?`${dp.mo}/${dp.d}(${dp.w}) ${timeLabel(d.time)} ${d.kind}`:`${d.kind}`;
+  const list=num(f.list),disc=num(f.disc),months=Math.max(1,num(f.months)||1),sale=Math.max(0,list-disc),month=Math.floor(sale/months);
+  const mu=f.muija?' 무이자':'';
+  return {d,f,dp,dateLabel,list,disc,months,sale,month,listS:won(list),saleS:won(sale),monthS:won(month),discS:discStr(disc),
+    priceLine:`할인가 ${won(sale)} · 월 ${won(month)} (${months}개월${mu})`,instLine:`${months}개월${mu}, 한 달`};
+}
+// 가격·날짜가 바뀌면 문구 속 예전 값도 같이 바꾼다
+function tokens(d){ const v=derive(d), dp=v.dp; return {dateLabel:dp?v.dateLabel:'',date:dp?`${dp.mo}/${dp.d}(${dp.w})`:'',time:dp?timeLabel(d.time):'',list:v.list?won(v.list):'',sale:v.sale?won(v.sale):'',month:v.month?won(v.month):'',disc:v.disc?v.discS:'',months:`${v.months}개월`}; }
+function syncCopy(){
+  const d=EV.data, now=tokens(d), old=d.snap; d.snap=now; if(!old) return 0;
+  const pairs=Object.keys(now).filter(k=>old[k]&&now[k]&&old[k]!==now[k]).map(k=>[old[k],now[k]]).sort((a,b)=>b[0].length-a[0].length);
+  if(!pairs.length) return 0; let n=0;
+  const fix=s=>{ let o=s; pairs.forEach(([a],i)=>{ o=o.split(a).join('\u0000'+i+'\u0000'); }); pairs.forEach(([,b],i)=>{ o=o.split('\u0000'+i+'\u0000').join(b); }); if(o!==s) n++; return o; };
+  const walk=obj=>{ for(const key in obj){ const x=obj[key]; if(typeof x==='string') obj[key]=fix(x); else if(x&&typeof x==='object') walk(x); } };
+  walk(d.copy); const n1=n; walk(d.opts); return n1;
+}
+function afterFactChange(){ if(!EV) return; const n=syncCopy(); if(n){ toast(`가격·날짜가 바뀌어서 배너 문구 ${n}곳의 예전 값도 같이 바꿨어요`); } saveSoon(); }
+function emphHTML(text,em){ const t=esc(text||''); const e=esc(em||''); return e&&t.includes(e)?t.replace(e,`<em>${e}</em>`):t; }
+
+// ---------- 배너 HTML ----------
+function bandHTML(t,kind,c,v,slim){
+  c=c||{}; const cls=THEMES[t].cls, sl=slim?' slim':'', alt=kind==='B';
+  if(slim){ const r=kind==='B'?[c.cta1,c.cta2].filter(Boolean).join(' · '):(c.q||''); return `<div class="band slim t-${cls}${alt?' b2':''}"><div class="mid">${c.s?`<div class="s">${esc(c.s)}</div>`:''}<div class="b">${emphHTML(c.b,c.emph)}</div></div>${r?`<div class="q1">${esc(r)}</div>`:''}</div>`; }
+  const right=kind==='B'?`<div class="cta"><small>${esc(c.cta1)}</small><b>${esc(c.cta2)}</b></div>`:(c.q?`<div class="q">${twoLine(c.q)}</div>`:'');
+  const b=emphHTML(c.b,c.emph), s=esc(c.s||'');
+  if(t==='E1') return `<div class="band${alt?' b2':''} t-E${sl}"><div class="mk"></div><div class="mid"><div class="s">${alt?'':'<span class="dot"></span>'}${s}</div><div class="b">${b}</div></div>${right}</div>`;
+  const lt=kind==='A'?'LIVE':kind==='B'?(t==='G'?'라이브<br>혜택':'혜택'):kind==='X'?'안내':'상담';
+  const lab=t==='D'?`<div class="lab"><span>${lt}</span></div>`:`<div class="lab">${lt}</div>`;
+  return `<div class="band${alt?' b2':''} t-${cls}${sl}">${lab}<div class="mid"><div class="s">${s}</div><div class="b">${b}</div></div>${right}</div>`;
+}
+function listCardHTML(t,c,g2){
+  c=c||{}; const cls=THEMES[t].cls;
+  const items=(c.items||[]).map(x=>String(x||'').trim()).filter(Boolean).slice(0,3).map((x,i)=>`<li><i>${t==='E1'?String(i+1).padStart(2,'0'):i+1}</i>${esc(x)}</li>`).join('');
+  return `<div class="card t-${cls}${t==='G'&&g2?' g2':''}"><div class="hd">${esc(c.hd)}</div><div class="bd"><div class="t2">${esc(c.l1)}${c.l2?`<br><em>${esc(c.l2)}</em>`:''}</div>${items?`<ol>${items}</ol>`:''}${c.ft?`<div class="ft">${twoLine(c.ft)}</div>`:''}</div></div>`;
+}
+function priceCardHTML(t,v){
+  const cls=THEMES[t].cls, f=v.f;
+  return `<div class="card t-${cls}"><div class="hd">${esc(f.discName||'라이브 전용')} 가격</div><div class="bd"><div class="was">정가 ${v.listS}</div><div class="off">${v.discS} 할인</div><div class="lb">${v.instLine}</div><div class="big"><em>${v.monthS}</em></div><div class="sm">총 ${v.saleS}</div>${f.note?`<div class="ft">${twoLine(f.note)}</div>`:''}</div></div>`;
+}
+const FR={D:{bg:'#E9EEF6',tx:'#0F172A',ac:'#2563EB',at:'#fff',r:'999px'},E1:{bg:'#FFFFFF',tx:'#111111',ac:'#E8221B',at:'#fff',r:'0'},G:{bg:'#0A0A0A',tx:'#FFFFFF',ac:'#D4FF3A',at:'#0A0A0A',r:'0'}};
+function frameHTML(t,v){ const f=FR[t]; return `<div class="frame" style="width:1920px;height:1080px;background:${f.bg};position:relative;font-family:Pretendard"><div style="position:absolute;left:16px;right:16px;top:0;height:72px;display:flex;align-items:center;gap:16px;color:${f.tx};font-size:28px;font-weight:700;white-space:nowrap;overflow:hidden"><span style="background:${f.ac};color:${f.at};border-radius:${f.r};padding:3px 16px;font-weight:800">LIVE</span><span>${esc(v.dateLabel)}</span><span style="opacity:.4">|</span><span>${esc(v.f.title)}</span></div></div>`; }
+function pieceHTML(k,t,v,copy){
+  const c=copy||{}, A=(x,s)=>({...(x||{}),s:(x&&x.s)||s});
+  switch(k){
+    case 'bandA': return bandHTML(t,'A',A(c.bandA,v.dateLabel),v); case 'bandB': return bandHTML(t,'B',A(c.bandB,v.priceLine),v); case 'bandC': return bandHTML(t,'C',c.bandC,v);
+    case 'bandA_s': return bandHTML(t,'A',c.pptA,v,true); case 'bandB_s': return bandHTML(t,'C',c.pptB,v,true); case 'bandC_s': return bandHTML(t,'C',c.pptC,v,true);
+    case 'cardT': return listCardHTML(t,c.cardT,true); case 'cardBen': return listCardHTML(t,c.cardBen,false); case 'cardCall': return listCardHTML(t,c.cardCall,true);
+    case 'cardP': return priceCardHTML(t,v); case 'frame': return frameHTML(t,v);
+  }
+  const x=exOf(k.replace(/_s$/,'')); if(x){ const cc=c[x.id]||{}; return x.type==='card'?listCardHTML(t,cc,true):bandHTML(t,'X',cc,v,k.endsWith('_s')); }
+  return '<div></div>';
+}
+function fit(el,min){ if(!el) return; el.style.fontSize=''; let fs=parseFloat(getComputedStyle(el).fontSize),g=0; while(el.scrollWidth>el.clientWidth+1&&fs>min&&g++<40){fs-=2;el.style.fontSize=fs+'px';} }
+function fitAll(root){ $$('.band .b',root).forEach(e=>fit(e,54)); $$('.card .t2, .card .big',root).forEach(e=>fit(e,54)); }
+const pv=(html,W,H,w,extra='')=>{ const s=w/W; return `<div class="pv bk ${extra}" style="width:${w}px;height:${Math.round(H*s)}px"><div style="width:${W}px;height:${H}px;transform:scale(${s})">${html}</div></div>`; };
+function screenHTML(view,mode,o){
+  const card=mode==='L'?o.cardT:o.cardP;
+  if(view==='talk'){ const band=mode==='L'?o.bandA:o.bandB;
+    return `<div style="position:relative;width:1920px;height:1080px;background:#2a2a2a;overflow:hidden"><div style="position:absolute;left:0;top:0;width:1504px;height:846px;background:#0c0c0c;display:flex;align-items:center;justify-content:center;color:#666;font:700 44px Pretendard">PPT 자리</div><div style="position:absolute;left:1504px;top:612px;width:416px;height:234px;background:#555;display:flex;align-items:center;justify-content:center;color:#ddd;font:600 26px Pretendard">카메라</div><div style="position:absolute;left:1522px;top:20px">${card}</div><div style="position:absolute;left:0;top:846px">${band}</div></div>`; }
+  const band=mode==='L'?o.bandA_s:o.bandB_s;
+  return `<div style="position:relative;width:1920px;height:1080px;overflow:hidden">${o.frame}<div style="position:absolute;left:16px;top:72px;width:1536px;height:864px;background:#0c0c0c;display:flex;align-items:center;justify-content:center;color:#666;font:700 44px Pretendard">PPT 자리</div><div style="position:absolute;left:1568px;top:640px;width:336px;height:296px;background:#555;display:flex;align-items:center;justify-content:center;color:#ddd;font:600 26px Pretendard">카메라</div><div style="position:absolute;left:1568px;top:72px;width:380px;height:540px;transform:scale(${336/380});transform-origin:0 0">${card}</div><div style="position:absolute;left:0;top:936px">${band}</div></div>`;
+}
+
+// ---------- 서버 ----------
+let SB=null, ME=localStorage.getItem('rizz-banner-me')||'', LIST=[], EV=null, AI_STATE='?';
+async function connect(code,name){
+  SB=supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'rizz-banner-auth',persistSession:true,autoRefreshToken:true}});
+  let ses=(await SB.auth.getSession()).data.session;
+  if(!ses){ const si=await SB.auth.signInAnonymously(); if(si.error) throw si.error; }
+  let j=await SB.rpc('join_team',{code,display_name:name});
+  if(j.error||!j.data){ await SB.auth.signOut(); const si=await SB.auth.signInAnonymously(); if(si.error) throw si.error; j=await SB.rpc('join_team',{code,display_name:name}); if(j.error||!j.data) throw new Error('팀 코드가 맞지 않아요'); }
+}
+async function token(){ return (await SB.auth.getSession()).data.session?.access_token; }
+async function callAI(system,prompt,maxTokens){
+  const r=await fetch(SB_URL+'/functions/v1/banner-ai',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(await token())},body:JSON.stringify({system,prompt,maxTokens})});
+  let j=null; try{ j=await r.json(); }catch(e){}
+  if(!r.ok||!j||j.error){ const e=j&&j.error||('HTTP '+r.status); const msg=e==='NO_KEY'?'AI 사용 키가 아직 서버에 없어요. 키를 넣으면 바로 쓸 수 있어요.':e==='NOT_MEMBER'?'팀 멤버 확인이 안 돼요. 다시 들어가 주세요.':e==='CLAUDE_ERROR'?('AI 서비스 오류: '+(typeof j.detail==='string'?j.detail:JSON.stringify(j.detail))):('AI 호출 실패: '+e); const er=new Error(msg); er.code=e; throw er; }
+  return j.text;
+}
+async function aiPing(){ try{ const r=await fetch(SB_URL+'/functions/v1/banner-ai',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(await token())},body:'{}'}); const j=await r.json().catch(()=>({})); AI_STATE=j.error==='NO_PROMPT'?'ok':j.error==='NO_KEY'?'nokey':'err'; }catch(e){ AI_STATE='err'; } drawWho(); }
+function parseJSON(t){ const s=String(t||''); const a=s.indexOf('{'), b=s.lastIndexOf('}'); if(a<0||b<0) throw new Error('AI 답에서 JSON을 못 찾았어요'); return JSON.parse(s.slice(a,b+1)); }
+async function loadList(){
+  const {data,error}=await SB.from('banner_events').select('id,updated_at,updated_by,name:data->>name,date:data->>date,theme:data->>theme,pub:data->pub').eq('deleted',false).order('updated_at',{ascending:false});
+  if(error){ toast('행사 목록을 못 불러왔어요: '+error.message); return; }
+  LIST=data||[]; drawList();
+}
+async function openEv(id){
+  const {data,error}=await SB.from('banner_events').select('id,data,updated_at').eq('id',id).single();
+  if(error){ toast('행사를 못 열었어요'); return; }
+  EV={id:data.id,data:mergeDef(data.data),ver:data.updated_at}; localStorage.setItem('rizz-banner-cur',id); loadEvForm(); drawList();
+}
+function mergeDef(d){ const m={...DEF,...d,facts:{...DEF.facts,...(d.facts||{})},found:{...DEF.found,...(d.found||{})},opts:d.opts||{},pick:d.pick||{},copy:d.copy||{},edited:d.edited||{},factsEd:d.factsEd||{},extras:d.extras||[]}; if(!m.snap) m.snap=tokens(m); return m; }
+let saveT=null, SAVING=false;
+function saveSoon(){ $('#saveState').textContent='저장 중...'; clearTimeout(saveT); saveT=setTimeout(saveNow,700); }
+function errKo(m){ m=String(m||''); if(/row-level security|permission|not allowed|JWT/i.test(m)) return '권한이 없어요. 다시 들어가 주세요'; if(/Failed to fetch|NetworkError|network/i.test(m)) return '인터넷 연결을 확인해 주세요'; return m; }
+async function saveNow(){
+  if(!EV) return; clearTimeout(saveT); if(SAVING){ saveSoon(); return; } SAVING=true;
+  try{
+    const id=EV.id;
+    if(EV.ver){ const {data:sv}=await SB.from('banner_events').select('data,updated_at,updated_by').eq('id',id).maybeSingle();
+      if(sv&&sv.updated_at&&new Date(sv.updated_at).getTime()!==new Date(EV.ver).getTime()&&sv.updated_by&&sv.updated_by!==ME){
+        const at=new Date(sv.updated_at).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'}), who=esc(sv.updated_by);
+        const r=await choose(`<b>${who}님이 ${at}에 이 행사를 고쳤어요</b><p>지금 저장하면 ${who}님이 고친 내용이 없어져요. 어떻게 할까요?</p>`,[['load',`${who}님 것 불러오기`,'pri','추천. 내가 방금 고친 것은 버려요'],['mine','내 것으로 덮어쓰기','',`${who}님이 고친 내용이 없어져요`]]);
+        if(!EV||EV.id!==id) return;
+        if(r!=='mine'){ EV={id,data:mergeDef(sv.data),ver:sv.updated_at}; refreshView(); $('#saveState').textContent=`${sv.updated_by}님 것을 불러왔어요`; toast(`${sv.updated_by}님이 고친 내용을 불러왔어요`); return; }
+      } }
+    const ts=new Date().toISOString();
+    const {error}=await SB.from('banner_events').upsert({id,data:EV.data,deleted:false,updated_at:ts,updated_by:ME});
+    $('#saveState').textContent=error?'저장 안 됨: '+errKo(error.message):'팀 서버에 저장됨';
+    if(!error){ if(EV&&EV.id===id) EV.ver=ts; const it=LIST.find(x=>x.id===id); if(it){it.name=EV.data.name;it.date=EV.data.date;it.theme=EV.data.theme;it.updated_by=ME;} else { LIST.unshift({id,name:EV.data.name,date:EV.data.date,theme:EV.data.theme,updated_by:ME}); } drawList(); }
+  }finally{ SAVING=false; }
+}
+function refreshView(){ const on=$('.view.on'); const v=on?on.id.slice(2):'ev'; loadEvForm(); if(v!=='ev') go(v); }
+async function readLive(ch=CH){ const {data}=await SB.from('banner_live').select('config,updated_at,updated_by').eq('id',ch).maybeSingle(); return data; }
+async function writeLive(cfg,ch=CH){ const {error}=await SB.from('banner_live').upsert({id:ch,config:cfg,updated_at:new Date().toISOString(),updated_by:ME}); if(error) throw new Error('방송 설정을 못 바꿨어요: '+errKo(error.message)); }
+
+// ---------- 화면 1 ----------
+function drawWho(){ $('#who').innerHTML=`<b>${esc(ME)}</b>${CH!=='now'?` · 시험 채널 ${esc(CH)}`:''}<br><span class="ld ${AI_STATE==='ok'?'ok':AI_STATE==='nokey'?'warn':AI_STATE==='err'?'err':''}"></span>AI ${AI_STATE==='ok'?'연결됨':AI_STATE==='nokey'?'키 없음':AI_STATE==='err'?'연결 안 됨':'확인 중'}`; }
+function drawList(){
+  const L=$('#evList'); if(!LIST.length){ L.innerHTML='<div class="empty">아직 행사가 없어요. + 새 행사를 눌러 주세요.</div>'; return; }
+  L.innerHTML=LIST.map(e=>{ const dp=dateParts(e.date); return `<div class="ev ${EV&&EV.id===e.id?'on':''}" data-open="${e.id}"><b>${esc(e.name||'(이름 없음)')}${LIVE_ID===e.id?'<span class="tag live">방송 중</span>':''}</b><small>${dp?`${dp.mo}/${dp.d}(${dp.w})`:'날짜 없음'} · ${THEMES[e.theme]?.name||''}${e.updated_by?` · ${esc(e.updated_by)}`:''}</small></div>`; }).join('');
+}
+let LIVE_ID=null;
+$('#evList').addEventListener('click',e=>{ const o=e.target.closest('[data-open]'); if(o) openEv(o.dataset.open); });
+$('#btnNew').onclick=()=>{ const id='ev'+Date.now().toString(36); EV={id,data:mergeDef({})}; loadEvForm(); saveNow(); toast('새 행사를 만들었어요'); };
+$('#btnCopyEv').onclick=()=>{ if(!EV) return; const id='ev'+Date.now().toString(36); const d=JSON.parse(JSON.stringify(EV.data)); d.name=(d.name||'')+' 복사'; d.date=''; d.pub=null; d.pv=null; d.factsEd={}; d.srcText=''; d.pdfName=''; d.pdfPages=0; d.facts.src=''; EV={id,data:mergeDef(d)}; loadEvForm(); saveNow(); toast('복사했어요. 날짜와 PPT를 새로 넣어 주세요'); };
+$('#btnDelEv').onclick=async()=>{ if(!EV) return; if(!confirm(`"${EV.data.name}"을 지울까요?`)) return; await SB.from('banner_events').update({deleted:true,updated_at:new Date().toISOString(),updated_by:ME}).eq('id',EV.id); LIST=LIST.filter(x=>x.id!==EV.id); EV=null; drawList(); clearEvForm(); };
+function clearEvForm(){ $$('#evForm [data-k]').forEach(el=>el.value=''); $('#pdfInfo').textContent='아직 없어요'; }
+function loadEvForm(){
+  if(!EV) return; const d=EV.data;
+  $$('#evForm [data-k]').forEach(el=>{ el.value=d[el.dataset.k]??''; });
+  drawThemePick(); drawDateOut();
+  $('#pdfInfo').textContent=d.pdfName?`${d.pdfName} · ${d.pdfPages}쪽 · 글자 ${d.srcText.length.toLocaleString()}자 읽음`:'아직 없어요';
+  $('#saveState').textContent='';
+}
+function drawDateOut(){ const v=derive(EV.data); const pf=priceFromISO(EV.data); $('#dateOut').textContent=`배너 날짜: ${v.dateLabel}`+(pf?` · 가격 배너 ${new Date(pf).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})}부터`:''); }
+$('#evForm').addEventListener('input',e=>{ const el=e.target.closest('[data-k]'); if(!el||!EV) return; EV.data[el.dataset.k]=el.value; if(el.dataset.k==='time'&&!EV.data._salesTouched){ const [h,m]=el.value.split(':').map(Number); EV.data.salesAt=`${String((h+2)%24).padStart(2,'0')}:${String(m||0).padStart(2,'0')}`; $('#evForm [data-k=salesAt]').value=EV.data.salesAt; } if(el.dataset.k==='salesAt') EV.data._salesTouched=true; drawDateOut(); saveSoon(); });
+$('#evForm').addEventListener('change',e=>{ const el=e.target.closest('[data-k]'); if(!el||!EV) return; if(['date','time','kind'].includes(el.dataset.k)) afterFactChange(); });
+function drawThemePick(){ const cur=EV?.data.theme||'D'; $('#themePick').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button class="th ${k===cur?'on':''}" data-th="${k}"><div class="sw">${t.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</div><b>${t.name}</b></button>`).join(''); }
+$('#themePick').addEventListener('click',e=>{ const b=e.target.closest('[data-th]'); if(!b||!EV) return; EV.data.theme=b.dataset.th; drawThemePick(); saveSoon(); });
+
+// PDF 읽기
+if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+const drop=$('#drop');
+drop.onclick=()=>$('#pdfFile').click();
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over');}; drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{ e.preventDefault(); drop.classList.remove('over'); const f=e.dataTransfer.files[0]; if(f) readPdf(f); };
+$('#pdfFile').onchange=e=>{ const f=e.target.files[0]; if(f) readPdf(f); e.target.value=''; };
+async function readPdf(file){
+  if(!EV){ toast('먼저 행사를 만들어 주세요'); return; }
+  try{
+    busy('PPT 글자를 읽는 중이에요','쪽수가 많으면 30초쯤 걸려요');
+    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+    const pages=[];
+    for(let i=1;i<=pdf.numPages;i++){ const pg=await pdf.getPage(i); const tc=await pg.getTextContent(); const t=tc.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim(); pages.push(t); if(i%20===0) busy('PPT 글자를 읽는 중이에요',`${i} / ${pdf.numPages}쪽`); }
+    const budget=55000, per=Math.max(160,Math.floor(budget/Math.max(1,pages.length)));
+    let total=pages.reduce((a,p)=>a+p.length,0);
+    const out=pages.map((p,i)=>`[p.${i+1}] `+(total>budget&&p.length>per?p.slice(0,per)+'…':p)).filter(s=>s.length>7).join('\n');
+    EV.data.srcText=out; EV.data.pdfName=file.name; EV.data.pdfPages=pdf.numPages;
+    $('#pdfInfo').textContent=`${file.name} · ${pdf.numPages}쪽 · 글자 ${out.length.toLocaleString()}자 읽음`+(total>budget?' (쪽마다 앞부분만)':'');
+    saveSoon(); toast('PPT 글자를 읽었어요');
+  }catch(err){ toast('PDF를 못 읽었어요: '+err.message); }
+  busy();
+}
+
+// ---------- AI 규칙 ----------
+const SYS=`너는 무아클래스 'RIZZ 육성프로그램' 무료 라이브 방송 배너 문구 담당이다. 시청자는 아직 수강하지 않은 사람이다.
+RIZZ 핵심: 영상을 몰라도, 촬영·편집이 처음이어도 매일 보는 SNS로 돈 벌기를 시작하게 만드는 곳. "다 듣고 나서"가 아니라 "듣는 중에도 수익화".
+지킬 것:
+- 숫자·사실·고유명사는 받은 자료(PPT 글, 붙여 넣은 공지, 확정 값)에 있는 것만 쓴다. 없는 숫자, 성과, 마감, 인원, 기능을 만들지 않는다.
+- 쓰지 않는 말: 무조건, 한정 인원, ○○원어치 같은 가치 환산, 수강료 인상 금액(○○원씩; "오른다"까지만), 수익 보장·보장, 100%, 마지막 기수, 대괄호 머리말, 이모지, 괄호 속 혼잣말, 전문용어(퍼널·CTA·지표·전환), 강의 번호.
+- 해요체. 방송 화면에서 2초 안에 읽히게 짧게. 구체적인 설명을 늘어놓지 않는다.
+- 제목과 핵심 문구는 '쉽게', '공식' 같은 말을 살리는 방향(팀 회의 결정).
+- 코치를 가리킬 때 '사람'이 아니라 '분'.
+- 답은 설명 없이 JSON 하나만.`;
+function factsPrompt(d){
+  const v=derive(d);
+  return `행사: ${v.dateLabel} (${d.date||'날짜 미정'})
+행사 이름: ${d.name}
+추가 자료(슬랙·홈페이지 등, PPT보다 최신일 수 있음):
+${d.notes||'(없음)'}
+
+PPT 글 ([p.N]은 쪽 번호):
+${d.srcText||'(PPT 없음)'}
+
+위 자료에서 배너에 쓸 값을 뽑아라. 추가 자료와 PPT 값이 다르면 추가 자료를 우선하고 cautions에 적는다. 모르는 값은 null.
+JSON 형식:
+{"title":"라이브 제목(표지)","emph":"제목 안에서 강조할 단어 하나(쉽게/공식 등)",
+"list":정가 숫자,"disc":할인 금액 숫자,"months":할부 개월 숫자,"muija":true/false,"discName":"할인 이름(예: 라이브 전용)",
+"cta1":"할인 받는 방법 10자 이내(예: 할인 링크는 고정 댓글)","cta2":"버튼 글 6자 이내",
+"note":"가격 카드 아래 한 줄 20자 이내(자료 근거, 예: 수강료는 매일 오전 10시에 올라요)",
+"benefits":["수강하면 받는 것, 자료 표현 그대로 짧게, 최대 6개"],
+"chapters":["오늘 강의 순서, 짧게, 최대 6개"],
+"schedule":["튜토리얼·OT 등 일정, 자료 그대로 날짜(요일) 시각 포함"],
+"amounts":[{"page":쪽번호,"kind":"list|disc|sale|month|other","value":숫자,"text":"원문 조각"}],
+"cautions":["자료끼리 다른 값, 지난 날짜, 확인이 필요한 것"],
+"src":"가격을 어디서 가져왔는지 한 줄"}`;
+}
+function exSpec(x){ return `"${x.id}" 추가한 ${x.type==='card'?'오른쪽 카드':'아래 띠'} "${x.nm}" (${PNAME[x.p]}에 나옴). 알릴 내용: ${x.hint||x.nm}. `+(x.type==='card'?'hd 머리말(10자 이내), l1·l2 큰 글 두 줄(각 공백 포함 7자 이내, l2가 강조), items 3개(각 12자 이내, 자료와 알릴 내용에 있는 사실만), ft 아래 한 줄(18자 이내).':'s 작은 글(24자 이내), b 큰 글(공백 빼고 14자 안팎, 최대 16자), emph(b 안의 단어 하나), q 오른쪽 짧은 말(12자 이내).')+(x.p!=='S'?' 강의 구간에도 나오니 가격·할인·결제 언급 금지.':''); }
+function copyPrompt(d,slots){
+  const v=derive(d), f=v.f;
+  const want=slots&&slots.length?slots:SLOT_ORDER;
+  const spec={
+    bandA:'"bandA" 강의 구간 아래 띠: b 큰 글(공백 빼고 14자 안팎, 최대 16자), emph(b 안의 단어 하나), q 오른쪽 짧은 말(12자 이내). 가격·할인·결제 언급 금지. 제목을 그대로 쓰거나, 오늘 무엇을 알려 주는지 궁금하게.',
+    cardT:'"cardT" 강의 구간 예고 카드: hd 머리말(10자 이내), l1·l2 큰 글 두 줄(각 공백 포함 7자 이내, l2가 강조), items 3개(각 12자 이내, 오늘 라이브에서 보여 줄 것, 강의 순서 근거), ft 아래 한 줄(18자 이내). 가격 언급 금지.',
+    bandB:'"bandB" 세일즈 구간 가격 띠: b 큰 글(16자 이내, 숫자는 확정 값만), emph(b 안 단어), cta1 버튼 위 작은 글(10자 이내, 할인 받는 방법), cta2 버튼 글(6자 이내).',
+    bandC:'"bandC" 세일즈 구간 두 번째 띠(망설임 풀기 또는 상담 안내): s 작은 글(24자 이내), b 큰 글(16자 이내), emph(b 안 단어), q 오른쪽 짧은 말(12자 이내).',
+    cardBen:'"cardBen" 세일즈 카드 "수강하면 받는 것": hd, l1, l2, items 3개(자료의 혜택에서만), ft.',
+    cardCall:'"cardCall" 세일즈 카드 "망설임 풀기·상담": hd, l1, l2, items 3개(자료에 있는 사실만), ft.',
+    pptA:'"pptA" PPT 전용 화면 아래 얇은 띠, 강의 구간: 시청자가 PPT를 보는 중이라 시선을 덜 끌게 한 문장. bandA와 같은 문장·같은 각도 금지(예: bandA가 제목이면 pptA는 오늘 알려 줄 핵심을 궁금하게 하는 질문·대비). s 작은 글(28자 이내), b 큰 글(공백 빼고 16자 이내), emph(b 안 단어), q 오른쪽 짧은 말(14자 이내). 가격·할인·결제 언급 금지.',
+    pptB:'"pptB" PPT 전용 얇은 띠, 세일즈 구간 첫째: 가격을 다시 크게 외치지 말고, bandB와 다른 내용(예: 자료에 있으면 수강료가 오른다는 안내, 할인 받는 방법). s(28자 이내), b(16자 이내), emph, q(14자 이내).',
+    pptC:'"pptC" PPT 전용 얇은 띠, 세일즈 구간 둘째: 망설임 풀기나 상담 안내. bandC와 같은 문장 금지. s(28자 이내), b(16자 이내), emph, q(14자 이내).'
+  };
+  return `확정 값:
+- 행사: ${v.dateLabel}
+- 제목: ${f.title} (강조 단어: ${f.emph})
+- 정가 ${v.listS}, ${f.discName} ${v.discS} 할인 → ${v.saleS}, 월 ${v.monthS} (${v.months}개월${f.muija?' 무이자':''})
+- 할인 받는 방법: ${f.cta1||'(자료 참고)'}
+- 혜택: ${lines(f.benefits).join(' / ')||'(없음)'}
+- 강의 순서: ${lines(f.chapters).join(' / ')||'(없음)'}
+- 일정: ${lines(f.schedule).join(' / ')||'(없음)'}
+추가 자료:
+${d.notes||'(없음)'}
+PPT 글(근거 확인용):
+${(d.srcText||'').slice(0,30000)}
+
+아래 칸마다 문구 3안을 만들어라. 3안은 단어만 바꾸지 말고 구조가 달라야 한다(예: 질문형 / 숫자·대비형 / 약속형). 각 안에 "angle"(방향 이름 6자 이내)과 "why"(이 안이 시청자에게 왜 먹히는지 25자 이내)를 넣는다.
+${want.map(k=>'- '+(spec[k]||(exOf(k)?exSpec(exOf(k)):''))).join('\n')}
+JSON 형식: {${want.map(k=>`"${k}":[{...},{...},{...}]`).join(',')}}. 카드의 items는 문자열 배열.`;
+}
+function defaultOpt(slot,d){
+  const x=exOf(slot); if(x) return {angle:'기본 문구',why:'추가할 때 쓴 이름으로 만든 문구',...(x.type==='card'?{hd:x.nm,l1:'',l2:'',items:[],ft:''}:{s:'',b:x.nm,emph:'',q:''})};
+  const v=derive(d), f=v.f, ch=lines(f.chapters), be=lines(f.benefits);
+  const o={
+    bandA:{b:f.title,emph:f.emph,q:'질문은 채팅에'},
+    cardT:{hd:'오늘 라이브에서',l1:'직접',l2:'보여 드려요',items:ch.slice(0,3),ft:'궁금한 건 채팅에 남겨 주세요'},
+    bandB:{b:`${f.discName||'라이브 전용'} ${v.discS} 할인`,emph:v.discS,cta1:f.cta1||'고정 댓글 링크에서',cta2:f.cta2||'신청하기'},
+    bandC:{s:'아직 고민된다면',b:'상담톡으로 물어보세요',emph:'상담톡',q:'문의는 상담톡'},
+    cardBen:{hd:'수강하면',l1:'이걸 다',l2:'받아요',items:be.slice(0,3),ft:''},
+    cardCall:{hd:'아직 고민되면',l1:'상담톡으로',l2:'물어보세요',items:[],ft:''},
+    pptA:{s:'오늘 라이브에서 직접 보여 드려요',b:ch[0]||f.title,emph:'',q:'질문은 채팅에 남겨 주세요'},
+    pptB:{s:'',b:f.note||`${f.discName||'라이브 전용'} 할인은 고정 댓글에`,emph:'',q:f.cta1||'할인 링크는 고정 댓글'},
+    pptC:{s:'',b:'아직 고민되면 상담톡으로',emph:'상담톡',q:'문의는 상담톡으로'}
+  }[slot];
+  return {angle:'기본 문구',why:'AI 없이 넣은 값으로 만든 문구',...o};
+}
+function withDefaults(slot,o,d){ const c={...o}; delete c.angle; delete c.why; const S=slotDef(slot); if(S&&S.type==='card') c.items=[...(c.items||[]),'','',''].slice(0,3); return c; }
+
+// ---------- 화면 2 ----------
+$('#btnFacts').onclick=async()=>{
+  if(!EV) return; await saveNow();
+  if(!EV.data.srcText&&!EV.data.notes){ toast('PPT PDF를 올리거나 추가 자료를 붙여 넣어 주세요'); return; }
+  const ed=Object.keys(EV.data.factsEd||{}).filter(k=>String(EV.data.facts[k]??'').trim()); let keep=false;
+  if(ed.length&&AI_STATE!=='nokey'){ const r=await choose(`<b>직접 고친 값이 있어요</b><p>${ed.map(k=>esc(FNAME[k]||k)).join(', ')}</p>`,[['keep','고친 값은 두고 나머지만 채우기','pri','추천'],['all','전부 AI 값으로 바꾸기','','새 PPT로 처음부터 다시 정리할 때'],['x','그만두기']]); if(r==='x') return; keep=r==='keep'; }
+  busy('AI가 PPT를 정리하는 중이에요','30초~1분쯤 걸려요');
+  try{
+    const t=await callAI(SYS,factsPrompt(EV.data),3000); EV.data.rawFacts=t;
+    const j=parseJSON(t), F=EV.data.facts;
+    const set=(k,val)=>{ if(keep&&ed.includes(k)) return; if(val!==null&&val!==undefined&&val!=='') F[k]=val; };
+    set('title',j.title); set('emph',j.emph); set('list',j.list?Number(j.list).toLocaleString('ko-KR'):''); set('disc',j.disc?Number(j.disc).toLocaleString('ko-KR'):''); set('months',j.months?String(j.months):''); if(typeof j.muija==='boolean') set('muija',j.muija);
+    set('discName',j.discName); set('cta1',j.cta1); set('cta2',j.cta2); set('note',j.note); set('src',j.src);
+    if(Array.isArray(j.benefits)) set('benefits',j.benefits.join('\n')); if(Array.isArray(j.chapters)) set('chapters',j.chapters.join('\n')); if(Array.isArray(j.schedule)) set('schedule',j.schedule.join('\n'));
+    if(!keep) EV.data.factsEd={}; afterFactChange();
+    EV.data.found={amounts:Array.isArray(j.amounts)?j.amounts:[],cautions:Array.isArray(j.cautions)?j.cautions:[]};
+    saveSoon(); go('facts'); toast('정리했어요. 값을 확인해 주세요');
+  }catch(err){ toast(err.message); if(err.code==='NO_KEY'){ go('facts'); } }
+  busy();
+};
+$('#btnManual').onclick=()=>{ if(!EV) return; go('facts'); };
+function loadFacts(){ if(!EV) return; const F=EV.data.facts; $$('#factForm [data-f]').forEach(el=>{ const k=el.dataset.f; if(el.type==='checkbox') el.checked=!!F[k]; else el.value=F[k]??''; }); $('#rawFacts').textContent=EV.data.rawFacts||'(아직 없음)'; drawFactChecks(); }
+$('#factForm').addEventListener('input',e=>{ const el=e.target.closest('[data-f]'); if(!el||!EV) return; EV.data.facts[el.dataset.f]=el.type==='checkbox'?el.checked:el.value; EV.data.factsEd[el.dataset.f]=true; drawFactChecks(); saveSoon(); });
+$('#factForm').addEventListener('change',e=>{ const el=e.target.closest('[data-f]'); if(!el||!EV) return; afterFactChange(); });
+const FNAME={title:'제목',emph:'강조 단어',list:'정가',disc:'할인 금액',months:'할부 개월',discName:'할인 이름',muija:'무이자 할부',cta1:'할인 받는 방법',cta2:'버튼 글',note:'가격 카드 아래 한 줄',src:'가격 출처',benefits:'혜택',chapters:'강의 순서',schedule:'일정'};
+$('#factForm').addEventListener('focusout',e=>{ const el=e.target; if(['list','disc'].includes(el.dataset?.f)&&el.value){ el.value=num(el.value).toLocaleString('ko-KR'); EV.data.facts[el.dataset.f]=el.value; saveSoon(); } });
+function weekdayChecks(text,year,add,where){ const re=/(\d{1,2})\s*\/\s*(\d{1,2})\s*\(\s*([월화수목금토일])\s*\)/g; let m; while((m=re.exec(text))){ let y=year; const ev=EV.data.date?dateParts(EV.data.date):null; if(ev&&+m[1]<ev.mo-6) y=year+1; const w=WD[new Date(y,+m[1]-1,+m[2]).getDay()]; if(w!==m[3]) add('err',`${where} "${m[0]}": ${m[1]}/${m[2]}은 ${w}요일이에요.`); else add('ok',`${where} "${m[0]}" 요일 맞음.`); } }
+function drawFactChecks(){
+  const d=EV.data, v=derive(d), C=[], add=(l,m)=>C.push([l,m]);
+  $('#calcOut').innerHTML=`할인가 <b>${v.saleS}</b> = 정가 ${v.listS} − ${v.discS}<br>월 금액 <b>${v.monthS}</b> = ${v.saleS} ÷ ${v.months}개월, 원 단위 버림`;
+  if(!v.dp) add('err','행사 날짜가 없어요 (1 행사에서 넣어 주세요).'); else add('ok',`${v.dp.mo}/${v.dp.d}은 ${v.dp.w}요일이에요.`);
+  if(!v.list) add('err','정가가 비어 있어요.'); if(!v.disc) add('warn','할인 금액이 0원이에요.');
+  if(!d.facts.title) add('err','제목이 비어 있어요.');
+  if(d.facts.emph&&!(d.facts.title||'').includes(d.facts.emph)) add('warn',`강조 단어 "${d.facts.emph}"가 제목 안에 없어요.`);
+  const amts=(d.found.amounts||[]); let mis=0;
+  amts.forEach(a=>{ const val=num(a.value); const p=a.page?`PPT ${a.page}쪽`:'자료';
+    if(a.kind==='month'&&val&&v.month&&val!==v.month){ add('err',`${p} 월 금액 ${won(val)} ≠ 계산 ${v.monthS}. PPT를 고치거나 위 값을 확인해 주세요.`); mis++; }
+    if(a.kind==='sale'&&val&&v.sale&&val!==v.sale){ add('err',`${p} 할인가 ${won(val)} ≠ 배너 ${v.saleS}.`); mis++; }
+    if(a.kind==='list'&&val&&v.list&&val!==v.list){ add('warn',`${p} 정가 ${won(val)} ≠ 배너 ${v.listS}.`); mis++; }
+    if(a.kind==='disc'&&val&&v.disc&&val!==v.disc){ add('warn',`${p} 할인 ${won(val)} ≠ 배너 ${v.discS}.`); mis++; } });
+  if(amts.length&&!mis) add('ok','PPT에서 찾은 금액이 배너 값과 모두 같아요.');
+  if(v.dp) weekdayChecks(d.facts.schedule+'\n'+d.notes,v.dp.y,add,'일정');
+  (d.found.cautions||[]).forEach(c=>add('warn','AI가 짚은 것: '+c));
+  if(!String(d.facts.src||'').trim()) add('warn','가격 출처가 비어 있어요.');
+  drawChecks('#factChecks','#factSum',C);
+  $('#amtList').innerHTML=amts.length?amts.map(a=>`<div class="ok" style="opacity:.85"><i style="background:#9CA3AF"></i><span>${a.page?a.page+'쪽 · ':''}${esc(a.text||won(num(a.value)))} <span class="hint">(${({list:'정가',disc:'할인',sale:'할인가',month:'월 금액'})[a.kind]||'기타'})</span></span></div>`).join(''):'<span class="hint">아직 없어요 (AI로 정리하면 채워져요)</span>';
+}
+function drawChecks(boxSel,sumSel,C){ const ord={err:0,warn:1,ok:2}; C.sort((a,b)=>ord[a[0]]-ord[b[0]]); const lv=C.some(c=>c[0]==='err')?'err':C.some(c=>c[0]==='warn')?'warn':'ok'; $(sumSel).className='sum '+lv; $(sumSel).textContent=lv==='err'?`고칠 것 ${C.filter(c=>c[0]==='err').length}개`:lv==='warn'?`확인할 것 ${C.filter(c=>c[0]==='warn').length}개`:'모두 통과'; $(boxSel).innerHTML=C.map(([l,m])=>`<div class="${l}"><i></i><span>${esc(m)}</span></div>`).join(''); return lv; }
+
+// ---------- 화면 3 ----------
+$('#btnCopyAI').onclick=()=>askCopy(null);
+$('#btnReCopy').onclick=()=>askCopy(null);
+async function askCopy(slot){
+  if(!EV) return; await saveNow(); const d=EV.data; d.edited=d.edited||{};
+  let want;
+  if(slot){
+    if(d.edited[slot]){ const r=await choose(`<b>${esc(slotDef(slot).nm)}은 직접 고친 문구예요</b><p>다시 추천받으면 고친 문구가 새 추천 1안으로 바뀌어요.</p>`,[['go','다시 추천받기','pri'],['x','그만두기']]); if(r!=='go') return; }
+    want=[slot];
+  } else {
+    want=slotKeys(); const ed=want.filter(k=>d.edited[k]);
+    if(ed.length){ const r=await choose(`<b>직접 고친 칸이 ${ed.length}개 있어요</b><p>${ed.map(k=>esc(slotDef(k).nm)).join(', ')}</p>`,[['keep','고친 칸은 두고 나머지만 다시 추천','pri','추천'],['all','전부 다시 추천','','고친 문구도 새 추천으로 바뀌어요'],['x','그만두기']]); if(r==='x') return; if(r==='keep') want=want.filter(k=>!d.edited[k]); }
+    if(!want.length){ toast('다시 추천할 칸이 없어요'); return; }
+  }
+  if(AI_STATE==='nokey'){ fillDefaults(want); return; }
+  busy(slot?`${slotDef(slot).nm} 문구를 다시 추천받는 중이에요`:'AI가 문구 3안씩 만드는 중이에요','1분쯤 걸려요');
+  try{
+    const t=await callAI(SYS,copyPrompt(d,want),want.length===1?1500:Math.min(6000,550*want.length+800)); d.rawCopy=t; const j=parseJSON(t); let got=0;
+    want.forEach(k=>{ if(Array.isArray(j[k])&&j[k].length){ d.opts[k]=j[k].slice(0,3); d.pick[k]=0; d.copy[k]=withDefaults(k,j[k][0],d); delete d.edited[k]; got++; } });
+    d.snap=tokens(d); saveSoon(); go('copy'); toast(got<want.length?`${got}칸만 추천받았어요. 나머지는 "이 칸만 다시 추천"을 눌러 주세요`:'문구를 추천받았어요');
+  }catch(err){ toast(err.message); if(err.code==='NO_KEY') fillDefaults(want); }
+  busy();
+}
+function fillDefaults(keys){ (keys||slotKeys()).forEach(k=>{ const o=defaultOpt(k,EV.data); if(!EV.data.opts[k]||!EV.data.opts[k].length){ EV.data.opts[k]=[o]; EV.data.pick[k]=0; EV.data.copy[k]=withDefaults(k,o,EV.data); } }); saveSoon(); go('copy'); toast('AI 키가 없어서 기본 문구로 채웠어요. 칸에서 바로 고칠 수 있어요'); }
+function drawSlots(){
+  if(!EV) return; const d=EV.data, v=derive(d), t=d.theme;
+  slotKeys().forEach(k=>{ if(!d.opts[k]||!d.opts[k].length){ d.opts[k]=[defaultOpt(k,d)]; d.pick[k]=0; d.copy[k]=withDefaults(k,d.opts[k][0],d); } });
+  const sec=(p)=>slotKeys().filter(k=>slotDef(k).p===p).map(k=>{
+    const S=slotDef(k), isBand=S.type!=='card';
+    const opts=d.opts[k].map((o,i)=>{ const c={...d.copy}; c[k]=d.pick[k]===i&&d.copy[k]?d.copy[k]:withDefaults(k,o,d); return `<button class="opt ${isBand?'':'cardopt'} ${d.pick[k]===i?'on':''}" data-slot="${k}" data-i="${i}">${slotPv(k,t,v,c)}<div><div class="an">${i+1}안 · ${esc(o.angle||'')}</div><div class="why">${esc(o.why||'')}</div></div></button>`; }).join('');
+    const c=d.copy[k]||{};
+    const ed=S.fields.map(([fk,lab])=>{ if(fk==='items') return [0,1,2].map(n=>`<div class="f"><label>목록 ${n+1}</label><input data-ed="${k}" data-fk="items" data-n="${n}" value="${esc((c.items||[])[n]||'')}"></div>`).join('');
+      const auto=fk==='s'&&AUTO_S[k]; const ph=auto?(k==='bandA'?v.dateLabel:v.priceLine):'';
+      return `<div class="f"><label>${lab}${auto?` (비우면 ${AUTO_S[k]} 자동)`:''}</label><input data-ed="${k}" data-fk="${fk}" value="${esc(c[fk]||'')}"${auto?` placeholder="${esc(ph)}"`:''}></div>`; }).join('');
+    const note=S.type==='pband'?'<span class="hint">PPT 전용 화면 아래, 소통 화면 띠와 다른 내용</span>':S.extra?`<span class="hint">추가한 칸 · ${S.type==='band'?'소통 띠와 PPT 띠에 같이 나와요':'카드 자리에 차례로 나와요'}</span>`:'';
+    return `<div class="slot"><h3>${esc(S.nm)} <span class="when ${S.p}">${PNAME[S.p]}</span>${note}${d.edited&&d.edited[k]?'<span class="tag">직접 고침</span>':''}<button class="btn sm" data-re="${k}" style="margin-left:auto">이 칸만 다시 추천</button>${S.extra?`<button class="btn sm" data-rm="${k}">빼기</button>`:''}</h3><div class="opts">${opts}</div><div class="edit">${ed}</div></div>`; }).join('');
+  const hasB=slotKeys().some(k=>slotDef(k).p==='B');
+  $('#slots').innerHTML=`<h3 style="margin:6px 0 10px">강의 구간 <span class="hint">가격 없이, 오늘 무엇을 보여 주는지</span></h3>${sec('L')}<h3 style="margin:18px 0 10px">세일즈 구간 <span class="hint">세일즈 시작 시각부터 차례로</span></h3>${sec('S')}<div class="slot"><h3>가격 카드 <span class="when S">세일즈 구간</span></h3><div class="row" style="align-items:flex-start">${pv(pieceHTML('cardP',t,v,d.copy),380,540,110,'chk-bg')}<p class="hint">가격 카드는 2 정리·대조의 금액으로 자동으로 만들어요. 문구를 바꾸려면 2에서 고쳐 주세요.</p></div></div>${hasB?`<h3 style="margin:18px 0 10px">두 구간 모두 <span class="hint">강의 구간에도 나오니 가격 없이</span></h3>${sec('B')}`:''}<div class="row" style="margin:4px 0 16px"><button class="btn" data-addx="1">+ 카드·띠 추가</button><span class="hint">치킨 기프티콘 이벤트처럼 따로 알릴 것이 있을 때. 강의 구간, 세일즈 구간, 두 구간 모두 중에서 골라요.</span></div>`;
+  fitAll($('#slots'));
+}
+$('#slots').addEventListener('click',async e=>{
+  const o=e.target.closest('.opt');
+  if(o){ const k=o.dataset.slot,i=+o.dataset.i, d=EV.data; if(d.pick[k]===i&&!(d.edited&&d.edited[k])) return;
+    if(d.edited&&d.edited[k]){ const r=await choose(`<b>직접 고친 문구가 ${i+1}안으로 바뀌어요</b><p>고친 문구는 없어져요.</p>`,[['go','바꾸기','pri'],['x','그만두기']]); if(r!=='go') return; delete d.edited[k]; }
+    d.pick[k]=i; d.copy[k]=withDefaults(k,d.opts[k][i],d); saveSoon(); drawSlots(); return; }
+  const r=e.target.closest('[data-re]'); if(r){ askCopy(r.dataset.re); return; }
+  const rm=e.target.closest('[data-rm]');
+  if(rm){ const k=rm.dataset.rm, x=exOf(k); if(!x) return; const a=await choose(`<b>"${esc(x.nm)}" 칸을 뺄까요?</b><p>방송에 올릴 때 이 ${x.type==='card'?'카드':'띠'}는 빠져요.</p>`,[['go','빼기','red'],['x','그만두기']]); if(a!=='go') return; const d=EV.data; d.extras=d.extras.filter(y=>y.id!==k); delete d.opts[k]; delete d.pick[k]; delete d.copy[k]; delete d.edited[k]; saveSoon(); drawSlots(); return; }
+  if(e.target.closest('[data-addx]')) addExtra();
+});
+$('#btnAddX').onclick=()=>addExtra();
+async function addExtra(){
+  if(!EV) return;
+  const r=await choose(`<b>카드·띠 추가</b><p>방송 화면에 따로 띄울 것을 하나 더 만들어요.</p>
+    <div class="f"><label>무엇을 알릴까요 (칸 이름, 20자 이내)</label><input name="nm" maxlength="20" placeholder="예: 치킨 기프티콘 이벤트"></div>
+    <div class="f"><label>알릴 내용 (AI가 문구 만들 때 참고해요, 선택)</label><textarea name="hint" rows="3" placeholder="예: 끝까지 보고 채팅에 참여하면 10명에게 치킨 기프티콘"></textarea></div>
+    <div class="f"><label>종류</label><select name="type"><option value="card">오른쪽 카드</option><option value="band">아래 띠 (PPT 전용 화면에는 얇은 띠로)</option></select></div>
+    <div class="f"><label>언제 나올까요</label><select name="p"><option value="L">강의 구간</option><option value="S">세일즈 구간</option><option value="B">두 구간 모두</option></select></div>`,[['ok','추가하기','pri'],['x','그만두기']]);
+  if(r!=='ok') return; const F=choose.form; const nm=String(F.nm||'').trim(); if(!nm){ toast('칸 이름을 넣어 주세요'); return; }
+  const x={id:'x'+Date.now().toString(36),type:F.type==='band'?'band':'card',p:['L','S','B'].includes(F.p)?F.p:'L',nm:nm.slice(0,20),hint:String(F.hint||'').trim()};
+  const d=EV.data; d.extras=[...(d.extras||[]),x]; const o=defaultOpt(x.id,d); d.opts[x.id]=[o]; d.pick[x.id]=0; d.copy[x.id]=withDefaults(x.id,o,d);
+  saveSoon(); drawSlots();
+  if(AI_STATE==='ok') askCopy(x.id); else toast(`"${x.nm}" 칸을 추가했어요. 아래 칸에서 문구를 넣어 주세요`);
+}
+let edT=null;
+$('#slots').addEventListener('input',e=>{ const el=e.target.closest('[data-ed]'); if(!el) return; const k=el.dataset.ed, c=EV.data.copy[k]=EV.data.copy[k]||{}; if(el.dataset.fk==='items'){ c.items=c.items||['','','']; c.items[+el.dataset.n]=el.value; } else c[el.dataset.fk]=el.value; EV.data.edited=EV.data.edited||{}; EV.data.edited[k]=true; saveSoon(); clearTimeout(edT); edT=setTimeout(()=>{ const box=el.closest('.slot'); const i=EV.data.pick[k]; const btn=box.querySelector(`.opt[data-i="${i}"]`); if(btn){ btn.querySelector('.pv').outerHTML=slotPv(k,EV.data.theme,derive(EV.data),EV.data.copy); fitAll(btn); } },300); });
+$('#btnToPub').onclick=()=>go('pub');
+function slotPv(k,t,v,c){ const ty=slotDef(k).type, h=pieceHTML(slotPiece(k),t,v,c); if(ty==='band') return pv(h,1920,234,380,'chk-bg'); if(ty==='pband') return pv(`<div style="background:${FR[t].bg}">${h}</div>`,1920,136,380); return pv(h,380,540,110,'chk-bg'); }
+
+// ---------- 화면 4 ----------
+let OUT=null, scr='talkL';
+const BANW=[['무조건','"무조건"'],['한정 인원','"한정 인원"'],['한정인원','"한정 인원"'],['원어치','가치 환산 금액'],['원씩','수강료 인상 금액'],['보장','"보장"'],['100%','"100%"'],['마지막 기수','"마지막 기수"'],['[','대괄호 머리말']];
+async function renderStage(){
+  const d=EV.data, v=derive(d), t=d.theme, PL=pieceList();
+  const st=$('#stage'); st.innerHTML=PL.map(([k])=>`<div class="pc" data-k="${k}">${pieceHTML(k,t,v,d.copy)}</div>`).join('');
+  try{ await document.fonts.ready; }catch(e){}
+  fitAll(st);
+  const root=k=>$(`.pc[data-k="${k}"]>*`,st);
+  OUT={}; PL.forEach(([k])=>OUT[k]=root(k).outerHTML);
+  // 점검
+  const C=[], add=(l,m)=>C.push([l,m]);
+  const cp=d.copy, f=v.f, KEYS=slotKeys(), nmOf=k=>slotDef(k).nm;
+  const textOf=k=>{ const c=cp[k]||{}; return [c.s,c.b,c.q,c.cta1,c.cta2,c.hd,c.l1,c.l2,...(c.items||[]),c.ft].filter(Boolean).join(' '); };
+  const all=KEYS.map(textOf).join(' \n ')+' '+[f.note,f.title].join(' ');
+  BANW.forEach(([w,l])=>{ if(all.includes(w)) add('err','쓰지 않기로 한 문구: '+l); });
+  if(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(all)) add('err','이모지가 들어 있어요.');
+  [['bandA','pptA'],['bandB','pptB'],['bandC','pptC']].forEach(([a,b])=>{ const x=String((cp[a]||{}).b||'').replace(/\s/g,''), y=String((cp[b]||{}).b||'').replace(/\s/g,''); if(x&&x===y) add('warn',`${SLOTS[b].nm} 큰 글이 ${SLOTS[a].nm}과 같아요. PPT 띠는 다른 내용으로 바꿔 주세요.`); });
+  KEYS.filter(k=>slotDef(k).p!=='S').forEach(k=>{ const tx=textOf(k); if(/\d[\d,]*\s*(만\s*)?원|할인|결제|수강료|가격/.test(tx)) add('err',`${nmOf(k)}(${slotDef(k).p==='B'?'두 구간':'강의 구간'})에 가격 이야기가 들어 있어요. 강의 구간에는 가격이 나오지 않게 해 주세요.`); });
+  const allowed=new Set([v.list,v.disc,v.sale,v.month].filter(Boolean));
+  const re=/(\d{1,3}(?:,\d{3})+|\d+)\s*(만\s*)?원/g; let m;
+  const allP=all+' '+(cp.bandB&&cp.bandB.s?'':v.priceLine);
+  while((m=re.exec(allP))){ let n=parseInt(m[1].replace(/,/g,''),10); if(m[2]) n*=10000; if(!allowed.has(n)) add('err',`"${m[0]}"은 확정 금액(정가·할인·할인가·월 금액)과 달라요. 2 정리·대조의 금액을 확인하거나 문구를 고쳐 주세요.`); }
+  if(v.dp) weekdayChecks(all,v.dp.y,add,'문구 속 날짜');
+  const len=s=>String(s||'').replace(/\s/g,'').length;
+  KEYS.filter(k=>slotDef(k).type!=='card').forEach(k=>{ const c=cp[k]||{}; if(len(c.b)>16) add('warn',`${nmOf(k)} 큰 글이 ${len(c.b)}자예요. 14자 안팎이 잘 읽혀요.`); if(c.emph&&!(c.b||'').includes(c.emph)) add('warn',`${nmOf(k)} 강조 단어 "${c.emph}"가 큰 글 안에 없어요.`); });
+  KEYS.filter(k=>slotDef(k).type==='card').forEach(k=>{ const c=cp[k]||{}; if(!(c.items||[]).some(x=>String(x).trim())) add('warn',`${nmOf(k)} 목록이 비어 있어요.`); });
+  if(!v.list) add('err','정가가 없어서 가격 배너가 0원으로 나와요.');
+  if(!priceFromISO(d)) add('warn','세일즈 시작 시각이 없어요. 조종판에서 직접 세일즈로 바꿔야 해요.');
+  let small=[],over=[];
+  PL.forEach(([k,nm])=>{ const r=root(k), rb=r.getBoundingClientRect();
+    [r,...$$('*',r)].forEach(el=>{ const own=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()); if(!own) return; const cs=getComputedStyle(el); if(cs.display==='none') return; const fs=parseFloat(cs.fontSize); if(fs<24) small.push(`${nm} "${el.textContent.trim().slice(0,12)}" ${fs}px`); const q=el.getBoundingClientRect(); if(q.right>rb.right+1||q.bottom>rb.bottom+1||(el.scrollWidth>el.clientWidth+2&&cs.whiteSpace==='nowrap')) over.push(`${nm} "${el.textContent.trim().slice(0,14)}"`); }); });
+  const BIG=[['bandA','.b'],['bandB','.b'],['bandC','.b'],['bandA_s','.b'],['bandB_s','.b'],['bandC_s','.b'],['cardP','.big'],['cardT','.t2'],['cardBen','.t2'],['cardCall','.t2']];
+  (d.extras||[]).forEach(x=>{ if(x.type==='card') BIG.push([x.id,'.t2']); else { BIG.push([x.id,'.b']); BIG.push([x.id+'_s','.b']); } });
+  BIG.forEach(([k,s])=>{ const el=$(s,root(k)); if(!el||!el.textContent.trim()) return; const fs=parseFloat(getComputedStyle(el).fontSize); const nm=PL.find(p=>p[0]===k)[1]; if(fs<54) add('err',`${nm} 핵심 글이 ${fs}px예요. 54px 이상이 되게 글을 줄여 주세요.`); else if(el.style.fontSize) add('warn',`${nm} 글이 길어서 ${fs}px로 줄였어요.`); });
+  if(small.length) add('err','24px보다 작은 글자: '+small.join(', ')); else add('ok','모든 글자 24px 이상, 핵심 문구 54px 이상.');
+  if(over.length) add('err','칸 밖으로 넘치는 글자: '+[...new Set(over)].join(', ')); else add('ok','넘치는 글자 없음.');
+  add('ok',`세일즈 시작: ${priceFromISO(d)?new Date(priceFromISO(d)).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):'없음'}. 그 전에는 가격 배너가 안 나와요.`);
+  return drawChecks('#checks','#chkSum',C);
+}
+async function drawPub(){
+  if(!EV) return; await renderStage(); drawScr();
+  $('#pieces').innerHTML=pieceList().map(([k,nm,p,w,h])=>{ const pw=w>1000?Math.min(560,$('#pieces').clientWidth-170):120; return `<div class="piece"><div class="nm">${esc(nm)}<small>${k==='frame'?'항상':PNAME[p]} · ${w}×${h}</small><button class="btn sm" data-dl="${k}" style="margin-top:6px">PNG 받기</button></div>${pv(OUT[k],w,h,pw,'chk-bg')}</div>`; }).join('');
+  const pb=EV.data.pub; $('#pubState').textContent=pb?`마지막으로 방송에 올린 때: ${new Date(pb.at).toLocaleString('ko-KR')} · ${pb.by}`:'아직 방송에 올리지 않았어요.';
+  drawPrev();
+}
+function drawScr(){ if(!OUT) return; const view=scr.startsWith('talk')?'talk':'ppt', mode=scr.endsWith('L')?'L':'S'; const W=Math.min($('#scrPv').parentElement.clientWidth-34,980); $('#scrPv').innerHTML=pv(screenHTML(view,mode,OUT),1920,1080,W); }
+$('#scrTabs').addEventListener('click',e=>{ const b=e.target.closest('[data-s]'); if(!b) return; scr=b.dataset.s; $$('#scrTabs button').forEach(x=>x.classList.toggle('on',x===b)); drawScr(); });
+let FE=null;
+async function pieceBlob(k){
+  const [_,nm,p,w,h]=pieceList().find(x=>x[0]===k); const node=$(`#stage .pc[data-k="${k}"]>*`);
+  if(!FE) FE=await htmlToImage.getFontEmbedCSS($('#stage'));
+  let blob=await htmlToImage.toBlob(node,{pixelRatio:1,width:w,height:h,canvasWidth:w,canvasHeight:h,fontEmbedCSS:FE});
+  if(k==='frame'||(isCardPiece(k)&&THEMES[EV.data.theme].round)){
+    const im=await createImageBitmap(blob); const c=document.createElement('canvas'); c.width=w;c.height=h; const x=c.getContext('2d'); x.drawImage(im,0,0);
+    if(k==='frame'){ x.clearRect(16,72,1536,864); x.clearRect(1568,640,336,296); blob=await new Promise(r=>c.toBlob(r,'image/png')); }
+    else { const okc=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]].every(([a,b])=>x.getImageData(a,b,1,1).data[3]===0); if(!okc) throw new Error(nm+' 모서리 바깥이 투명하지 않아요'); }
+  }
+  return blob;
+}
+document.addEventListener('click',async e=>{ const b=e.target.closest('[data-dl]'); if(!b) return; try{ const blob=await pieceBlob(b.dataset.dl); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${(EV.data.name||'배너').replace(/[\\/:*?"<>|]/g,'_')}_${b.dataset.dl}.png`; document.body.appendChild(a); a.click(); a.remove(); }catch(err){ toast(err.message); } });
+
+// 올리기: 시험 화면 → 방송
+const PCH=CH==='now'?'preview':CH+'-preview';
+function outHash(){ const s=JSON.stringify([OUT,priceFromISO(EV.data),EV.data.theme,EV.data.extras]); let h=0; for(let i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))|0; } return String(h>>>0); }
+async function uploadAll(){
+  const ver=new Date().toISOString().replace(/[-:T.Z]/g,'').slice(0,14), urls={}, PL=pieceList();
+  for(let i=0;i<PL.length;i++){ const k=PL[i][0]; busy('배너 그림을 만들어 올리는 중이에요',`${i+1} / ${PL.length}장`); const blob=await pieceBlob(k); const path=`${EV.id}/${ver}/${k}.png`; const {error}=await SB.storage.from(BUCKET).upload(path,blob,{contentType:'image/png',upsert:true,cacheControl:'31536000'}); if(error) throw new Error('그림 올리기 실패: '+errKo(error.message)); urls[k]=`${SB_URL}/storage/v1/object/public/${BUCKET}/${path}`; }
+  return {ver,urls};
+}
+function buildCfg(ver,urls){
+  const PL=pieceList(), nm=k=>(PL.find(p=>p[0]===k)||[])[1]||k, ex=EV.data.extras||[];
+  const it=(k,p,pair)=>({f:urls[k],p,name:nm(k),k,pair});
+  const exC=ex.filter(x=>x.type==='card'), exB=ex.filter(x=>x.type==='band');
+  const cards=[it('cardT','L','cardT'),...exC.filter(x=>x.p!=='S').map(x=>it(x.id,x.p,x.id)),it('cardP','S','cardP'),it('cardBen','S','cardBen'),it('cardCall','S','cardCall'),...exC.filter(x=>x.p==='S').map(x=>it(x.id,x.p,x.id))];
+  const pf=priceFromISO(EV.data);
+  return {version:ver,event:EV.data.name,eventId:EV.id,theme:EV.data.theme,by:ME,at:new Date().toISOString(),priceFrom:pf,priceFromBase:pf,instant:null,force:null,hide:false,cardSec:15,bandSec:20,
+    talk:{cards,bands:[it('bandA','L','A'),...exB.map(x=>it(x.id,x.p,x.id)),it('bandB','S','B'),it('bandC','S','C')],alertBand:null},
+    ppt:{frame:urls.frame,cards,bands:[it('bandA_s','L','A'),...exB.map(x=>it(x.id+'_s',x.p,x.id)),it('bandB_s','S','B'),it('bandC_s','S','C')],alertBand:null}};
+}
+// 같은 행사를 다시 올릴 때 방송 중 조종 상태를 그대로 둔다
+function keepState(cfg,cur){
+  const kept=[]; if(!cur||cur.eventId!==cfg.eventId) return kept;
+  if(cur.force){ cfg.force=cur.force; kept.push(cur.force==='S'?'세일즈 구간 고정':'강의 구간 고정'); }
+  if(cur.hide){ cfg.hide=true; kept.push('배너 숨김'); }
+  cfg.cardSec=cur.cardSec||15; cfg.bandSec=cur.bandSec||20;
+  if(cur.priceFrom&&cur.priceFromBase&&cur.priceFromBase===cfg.priceFromBase&&cur.priceFrom!==cfg.priceFrom){ cfg.priceFrom=cur.priceFrom; kept.push('조종판에서 바꾼 세일즈 시작 시각'); }
+  ['talk','ppt'].forEach(vw=>{ const al=cur[vw]&&cur[vw].alertBand; if(!al||!al.until||Date.now()>=new Date(al.until).getTime()) return;
+    if(al.custom) cfg[vw].alertBand={...al}; else { const b=(cfg[vw].bands||[]).find(x=>al.pair&&x.pair===al.pair); if(b) cfg[vw].alertBand={...al,f:b.f}; } });
+  if(cfg.talk.alertBand) kept.push('급한 띠');
+  if(instActive(cur.instant)){ cfg.instant=cur.instant; kept.push('깜짝 이벤트'); }
+  return kept;
+}
+async function makeCfg(){
+  const lv=await renderStage();
+  if(lv==='err'){ const r=await choose('<b>자동 점검에 고칠 것이 남아 있어요</b><p>오른쪽 자동 점검의 빨간 줄을 먼저 확인해 주세요.</p>',[['x','그만두고 고치기','pri','추천'],['go','그래도 올리기','red','']]); if(r!=='go') return null; }
+  const up=await uploadAll(); return buildCfg(up.ver,up.urls);
+}
+function playerURL(view,ch=CH,mode){ const q=new URLSearchParams(); if(ch!=='now') q.set('ch',ch); if(mode) q.set('mode',mode); const s=q.toString(); return new URL(view+'.html'+(s?'?'+s:''),location.href).href; }
+function drawPrev(){
+  const p=EV&&EV.data.pv; $('#btnGoLive').disabled=!p;
+  if(!p){ $('#prevLinks').innerHTML=''; return; }
+  const fresh=OUT&&p.hash===outHash();
+  $('#prevLinks').innerHTML=`<div class="hint" style="margin-bottom:6px">${new Date(p.at).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})}에 시험 화면에 올렸어요.${fresh?' 아래 링크로 실제 방송 화면을 확인해 주세요.':' <b style="color:#B45309">그 뒤에 바뀐 게 있어요. 시험 화면에 다시 올려 주세요.</b>'}</div><div class="row" style="gap:6px">`+[['talk','L','소통 · 강의'],['talk','S','소통 · 세일즈'],['ppt','L','PPT 전용 · 강의'],['ppt','S','PPT 전용 · 세일즈']].map(([vw,m,l])=>`<a class="btn sm" href="${esc(playerURL(vw,PCH,m))}" target="_blank">${l}</a>`).join('')+'</div>';
+}
+$('#btnPrev').onclick=async()=>{
+  if(!EV) return;
+  try{ const cfg=await makeCfg(); if(!cfg) return; busy('시험 화면에 올리는 중이에요'); await writeLive(cfg,PCH); EV.data.pv={version:cfg.version,hash:outHash(),at:cfg.at}; saveSoon(); busy(); drawPrev(); toast('시험 화면에 올렸어요. 링크를 열어 확인한 다음 "이대로 방송에 반영"을 눌러 주세요'); }
+  catch(err){ busy(); toast(err.message); }
+};
+$('#btnGoLive').onclick=async()=>{
+  if(!EV||!EV.data.pv) return; const p=EV.data.pv;
+  await renderStage();
+  if(p.hash!==outHash()){ const r=await choose('<b>시험 화면에 올린 뒤에 바뀐 게 있어요</b><p>문구, 가격, 테마, 추가한 칸 중 하나가 달라졌어요.</p>',[['prev','시험 화면에 다시 올리기','pri','추천'],['now','시험 없이 지금 것으로 방송에 올리기','',''],['x','그만두기']]); if(r==='prev') return $('#btnPrev').onclick(); if(r==='now') return $('#btnPub').onclick(); return; }
+  const pr=await readLive(PCH);
+  if(!pr||!pr.config||pr.config.version!==p.version){ toast('시험 화면 설정을 못 찾았어요. 시험 화면에 다시 올려 주세요'); return; }
+  goLive(JSON.parse(JSON.stringify(pr.config)));
+};
+$('#btnPub').onclick=async()=>{ if(!EV) return; try{ const cfg=await makeCfg(); if(!cfg) return; await goLive(cfg); }catch(err){ busy(); toast(err.message); } };
+async function goLive(cfg){
+  try{
+    const cur=await readLive(), cc=cur&&cur.config;
+    if(cc&&cc.eventId&&cc.eventId!==EV.id){ const r=await choose(`<b>지금 방송 화면에는 "${esc(cc.event)}"이 올라가 있어요</b><p>이 행사로 바꿀까요?</p>`,[['go','이 행사로 바꾸기','red'],['x','그만두기']]); if(r!=='go') return; }
+    cfg.by=ME; cfg.at=new Date().toISOString(); cfg.force=null; cfg.hide=false; cfg.talk.alertBand=null; cfg.ppt.alertBand=null; cfg.instant=null; cfg.yt=cc&&cc.yt||null;
+    cfg.reloadAt=cc&&cc.reloadAt||null;
+    if(cc&&cc.version&&cc.version!==cfg.version){ const pv0={...cc}; delete pv0.prev; cfg.prev=pv0; } else cfg.prev=cc&&cc.prev||null;
+    const kept=keepState(cfg,cc);
+    busy('방송 화면 설정을 바꾸는 중이에요'); await writeLive(cfg);
+    EV.data.pub={version:cfg.version,at:cfg.at,by:ME}; await saveNow(); LIVE_ID=EV.id; drawList(); busy();
+    toast('방송에 올렸어요. OBS 화면이 30초 안에 바뀌어요'+(kept.length?`. 그대로 둔 것: ${kept.join(', ')}`:'')); go('ctl');
+    cleanOld(EV.id).catch(()=>{});
+  }catch(err){ busy(); toast(err.message); }
+}
+
+// ---------- 조종판 ----------
+let LIVE=null;
+function liveMode(c){ if(c.force) return c.force; const pf=c.priceFrom?new Date(c.priceFrom).getTime():Infinity; return Date.now()>=pf?'S':'L'; }
+const alertOn=al=>!!(al&&al.f&&al.until&&Date.now()<new Date(al.until).getTime());
+function miniHTML(vw,c){
+  const P={talk:{card:[1522,20],cw:380,band:[0,846]},ppt:{card:[1568,72],cw:336,band:[0,936]}}[vw];
+  const v=c[vw]||{}, m=liveMode(c), ok=o=>o&&(o.p==='B'||o.p===m);
+  const it=c.instant, solo=instPhase(it)==='solo', iv=it&&it[vw]||{};
+  const card=c.hide?null:(solo&&iv.card?{f:iv.card}:(v.cards||[]).find(ok)), band=c.hide?null:alertOn(v.alertBand)?v.alertBand:(solo&&iv.band?{f:iv.band}:(v.bands||[]).find(ok));
+  const ph=(x,y,w,h,t,bg)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg};color:#888;display:flex;align-items:center;justify-content:center;font:700 56px Pretendard">${t}</div>`;
+  const im=(f,x,y,w)=>`<img src="${esc(f)}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px">`;
+  const base=vw==='talk'?ph(0,0,1504,846,'PPT','#111')+ph(1504,612,416,234,'카메라','#555'):ph(16,72,1536,864,'PPT','#111')+ph(1568,640,336,296,'카메라','#555')+(v.frame?im(v.frame,0,0,1920):'');
+  return `<div style="position:relative;width:1920px;height:1080px;background:#2a2a2a;overflow:hidden">${base}${card?im(card.f,P.card[0],P.card[1],P.cw):''}${band?im(band.f,P.band[0],P.band[1],1920):''}</div>`;
+}
+async function drawCtl(){
+  const row=await readLive(); LIVE=row&&row.config; LIVE_ID=LIVE&&LIVE.eventId||null; drawList(); loadPresets(); drawInstOn(); ytShow(); drawConn(); $('#ctlUndo').disabled=!(row&&row.config&&row.config.prev); if(!$('#inPv').innerHTML||document.activeElement!==$('#inB')) drawInstPv();
+  $('#obsLinks').innerHTML=['talk','ppt'].map(vw=>{ const u=playerURL(vw); return `<div class="link"><b style="width:86px;flex:none">${vw==='talk'?'소통 화면':'PPT 전용'}</b><code>${esc(u)}</code><button class="btn sm" data-copy="${esc(u)}">복사</button><a class="btn sm" href="${esc(u)}" target="_blank">미리보기</a></div>`; }).join('');
+  if(!LIVE){ $('#ctlState').innerHTML='아직 방송에 올린 행사가 없어요. 4 미리보기에서 "시험 화면으로 먼저 보기"부터 눌러 주세요.'; $('#ctlMini').innerHTML=''; $('#ctlRot').textContent=''; return; }
+  const pf=LIVE.priceFrom?new Date(LIVE.priceFrom):null, mode=liveMode(LIVE);
+  const al=LIVE.talk&&LIVE.talk.alertBand, alOnNow=alertOn(al);
+  $('#ctlState').innerHTML=`<b>${esc(LIVE.event)}</b> <span class="hint">· ${new Date(row.updated_at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})} ${esc(row.updated_by||'')}</span><br>
+    지금 <span class="m" style="background:${LIVE.hide?'#6B7280':mode==='S'?'#DC2626':'#2563EB'}">${LIVE.hide?'배너 숨김':mode==='S'?'세일즈 구간':'강의 구간'}</span> ${LIVE.force?'(직접 고정)':`자동 · 세일즈 시작 ${pf?pf.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):'없음'}`}<br>
+    ${alOnNow?`급한 띠: <b>${esc(al.name||nameOf(al.f))}</b> ${new Date(al.until).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})}까지`:''}${instActive(LIVE.instant)?`${alOnNow?'<br>':''}깜짝 이벤트: <b>${esc(LIVE.instant.b)}</b> <span class="hint">(${instPhase(LIVE.instant)==='solo'?'이것만':'원래 배너와 번갈아'})</span>`:''}${!alOnNow&&!instActive(LIVE.instant)?'<span class="hint">급한 띠·깜짝 이벤트 없음</span>':''}`;
+  const one=matchMedia('(max-width:820px)').matches, W=Math.max(200,Math.floor(one?$('#ctlMini').clientWidth:($('#ctlMini').clientWidth-10)/2));
+  $('#ctlMini').innerHTML=['talk','ppt'].map(vw=>`<div><div class="cap">${vw==='talk'?'소통 화면':'PPT 전용 화면'}</div>${pv(miniHTML(vw,LIVE),1920,1080,W)}</div>`).join('');
+  const okm=o=>o.p==='B'||o.p===mode, names=a=>(a||[]).filter(okm).map(o=>o.name).join(' → ')||'없음';
+  $('#ctlRot').textContent=LIVE.hide?'지금은 배너를 모두 숨겼어요.':(()=>{ const ph=instPhase(LIVE.instant), it=LIVE.instant||{}, ic=ph&&it.show!=='band', ib=ph&&it.show!=='card'; const cs=ph==='solo'&&ic?'깜짝 이벤트만':names(LIVE.talk.cards)+(ph==='mix'&&ic?' (사이사이 깜짝 이벤트)':''); const bs=alOnNow?'급한 띠만':ph==='solo'&&ib?'깜짝 이벤트만':names(LIVE.talk.bands)+(ph==='mix'&&ib?' (사이사이 깜짝 이벤트)':''); return `작은 화면은 첫 장이에요. 카드 차례: ${cs} · 띠 차례: ${bs}`; })();
+  $$('[data-force]').forEach(b=>b.classList.toggle('on',(b.dataset.force==='auto'&&!LIVE.force)||b.dataset.force===LIVE.force));
+  const bands=LIVE.talk.bands||[], keyOf=(b,i)=>b.pair||('#'+i), alSel=$('#alBand').value;
+  $('#alBand').innerHTML=bands.map((b,i)=>`<option value="${esc(keyOf(b,i))}">${esc(b.name)} (${PNAME[b.p]||''})</option>`).join('');
+  if(alSel&&bands.some((b,i)=>keyOf(b,i)===alSel)) $('#alBand').value=alSel; else { const si=bands.findIndex(b=>b.p==='S'); if(si>=0) $('#alBand').value=keyOf(bands[si],si); }
+  if(pf){ const z=new Date(pf.getTime()+9*3600e3).toISOString().slice(0,16); if(document.activeElement!==$('#ctlFrom')) $('#ctlFrom').value=z; }
+}
+function nameOf(f){ const b=(LIVE.talk.bands||[]).find(x=>x.f===f); return b?b.name:'띠'; }
+async function patchLive(fn,msg){ try{ const row=await readLive(); if(!row){ toast('먼저 방송에 올려 주세요'); return; } const c=row.config; fn(c); await writeLive(c); toast(msg+' · OBS에 30초 안에 반영돼요'); drawCtl(); }catch(err){ toast('바꾸지 못했어요: '+err.message); } }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-force]'); if(b){ const v=b.dataset.force; patchLive(c=>{c.force=v==='auto'?null:v;},v==='auto'?'시각 따라 자동으로':v==='L'?'강의 구간으로 고정했어요':'세일즈 구간으로 고정했어요'); } const cp=e.target.closest('[data-copy]'); if(cp){ navigator.clipboard.writeText(cp.dataset.copy).then(()=>toast('링크를 복사했어요')); } });
+$('#ctlHide').onclick=()=>patchLive(c=>{c.hide=true;},'배너를 숨겼어요');
+$('#ctlShow').onclick=()=>patchLive(c=>{c.hide=false;},'배너를 다시 보이게 했어요');
+$('#ctlFromSet').onclick=()=>{ const v=$('#ctlFrom').value; if(!v) return; patchLive(c=>{c.priceFrom=new Date(v+':00+09:00').toISOString();},'세일즈 시작 시각을 바꿨어요'); };
+// 그림 하나 만들기 (깜짝 이벤트용): 큰 글이 칸을 넘치면 멈춘다
+async function htmlBlob(html,w,h){
+  const st=$('#stage2'); st.innerHTML=`<div class="pc">${html}</div>`;
+  try{ await document.fonts.ready; }catch(e){}
+  fitAll(st); const node=$('.pc>*',st);
+  if($$('.b, .t2',node).some(el=>el.scrollWidth>el.clientWidth+2)) throw new Error('글이 길어서 배너에 다 안 들어가요. 조금 줄여 주세요');
+  const fe=FE||await htmlToImage.getFontEmbedCSS(st);
+  return htmlToImage.toBlob(node,{pixelRatio:1,width:w,height:h,canvasWidth:w,canvasHeight:h,fontEmbedCSS:fe});
+}
+$('#alOn').onclick=()=>{
+  const min=+$('#alMin').value, until=new Date(Date.now()+min*60000).toISOString(), key=$('#alBand').value;
+  if(!key){ toast('먼저 방송에 올려 주세요'); return; }
+  patchLive(c=>{ const find=vw=>{ const bs=c[vw].bands||[]; return key.startsWith('#')?bs[+key.slice(1)]:bs.find(b=>b.pair===key); }; const t=find('talk'), p=find('ppt'); if(!t) throw new Error('그 띠를 못 찾았어요'); c.talk.alertBand={f:t.f,until,pair:t.pair||null,name:t.name}; c.ppt.alertBand=p?{f:p.f,until,pair:p.pair||null,name:t.name}:null; },`${min}분 동안 띄웠어요`);
+};
+
+// ---------- 깜짝 이벤트 ----------
+const PRE_ID=CH==='now'?'presets':CH+'-presets';
+let PRESETS=[];
+const FAR='9999-12-31T00:00:00.000Z';
+function instActive(it){ return !!(it&&(!it.until||Date.now()<new Date(it.until).getTime())); }
+function instPhase(it){ if(!instActive(it)) return null; return Date.now()<new Date(it.soloUntil||0).getTime()?'solo':'mix'; }
+function splitTwo(s){ const w=String(s||'').trim().split(/\s+/); if(w.length<2) return [w[0]||'','']; let best=1,bd=1e9; for(let i=1;i<w.length;i++){ const a=w.slice(0,i).join(' ').length,b=w.slice(i).join(' ').length; const d=Math.abs(a-b)+(a>b?0.5:0); if(d<bd){bd=d;best=i;} } return [w.slice(0,best).join(' '),w.slice(best).join(' ')]; }
+function instParts(){ const b=$('#inB').value.trim(), raw=$('#inS').value.trim(), em=$('#inE').value.trim(); return {b,raw,items:raw.split(/[,，、\n]/).map(x=>x.trim()).filter(Boolean).slice(0,3),emph:em&&b.includes(em)?em:'',show:$('#inShow').value}; }
+function instCopy(p){ const [l1,l2]=splitTwo(p.b); const s=p.items.join(' · '); return {band:{s:s.length<=34?s:'',b:p.b,emph:p.emph,q:''},card:{hd:'깜짝 이벤트',l1,l2,items:p.items,ft:''}}; }
+function liveTheme(){ return LIVE&&THEMES[LIVE.theme]?LIVE.theme:(EV&&EV.data.theme)||'D'; }
+function instProblems(p){
+  const P=[], tx=p.b+' '+p.raw;
+  const bad=BANW.find(([w])=>tx.includes(w)); if(bad) P.push(['err','쓰지 않기로 한 문구가 있어요: '+bad[1]]);
+  if(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(tx)) P.push(['err','이모지는 빼 주세요.']);
+  const n=p.b.replace(/\s/g,'').length; if(n>16) P.push(['warn',`${n}자예요. 14자 안팎이 방송에서 잘 읽혀요.`]);
+  if($('#inE').value.trim()&&!p.emph) P.push(['warn','강조할 단어가 "무엇을 알릴까요" 안에 없어요.']);
+  return P;
+}
+function drawInstPv(){
+  const p=instParts(), t=liveTheme();
+  if(!p.b){ $('#inPv').innerHTML='<p class="hint" style="margin:0">쓰면 여기에 방송 화면이 바로 보여요.</p>'; $('#inMsg').textContent=''; return; }
+  const c=instCopy(p);
+  const band=p.show!=='card'?bandHTML(t,'X',c.band,{}):'', card=p.show!=='band'?listCardHTML(t,c.card,true):'';
+  const html=`<div style="position:relative;width:1920px;height:1080px;background:#2a2a2a;overflow:hidden"><div style="position:absolute;left:0;top:0;width:1504px;height:846px;background:#111;color:#666;display:flex;align-items:center;justify-content:center;font:700 56px Pretendard">PPT</div><div style="position:absolute;left:1504px;top:612px;width:416px;height:234px;background:#555"></div>${card?`<div style="position:absolute;left:1522px;top:20px">${card}</div>`:''}${band?`<div style="position:absolute;left:0;top:846px">${band}</div>`:''}</div>`;
+  const W=Math.max(240,$('#inPv').clientWidth||$('#instBox').clientWidth-34);
+  $('#inPv').innerHTML=pv(html,1920,1080,W); fitAll($('#inPv'));
+  const P=instProblems(p); if($$('#inPv .b, #inPv .t2').some(el=>el.scrollWidth>el.clientWidth+2)) P.unshift(['err','글이 길어서 배너에 다 안 들어가요. 조금 줄여 주세요.']);
+  $('#inMsg').innerHTML=P.length?P.map(([l,m])=>`<span style="color:${l==='err'?'#DC2626':'#B45309'};font-weight:700">${esc(m)}</span>`).join('<br>'):(LIVE?`방송 중인 "${esc(LIVE.event)}" 디자인으로 띄워요. PPT 전용 화면에도 같이 떠요.`:'아직 방송에 올린 행사가 없어요.');
+}
+let inT=null;
+['#inB','#inS','#inE'].forEach(s=>$(s).addEventListener('input',()=>{ clearTimeout(inT); inT=setTimeout(drawInstPv,150); }));
+$('#inShow').onchange=drawInstPv;
+$('#inGo').onclick=async()=>{
+  const p=instParts(); if(!p.b){ toast('무엇을 알릴지 한 줄 써 주세요'); $('#inB').focus(); return; }
+  const P=instProblems(p); const er=P.find(x=>x[0]==='err'); if(er){ toast(er[1]); return; }
+  const row=await readLive(); if(!row){ toast('먼저 4 미리보기에서 방송에 올려 주세요'); return; }
+  const cfg0=row.config, t=THEMES[cfg0.theme]?cfg0.theme:liveTheme(), c=instCopy(p);
+  const id=Date.now().toString(36), base=`${cfg0.eventId||'misc'}/instant/${id}`, U={};
+  try{
+    busy('깜짝 이벤트 배너를 만드는 중이에요','10초쯤 걸려요');
+    const jobs=[]; if(p.show!=='card') jobs.push(['talkBand',bandHTML(t,'X',c.band,{}),1920,234],['pptBand',bandHTML(t,'X',c.band,{},true),1920,136]); if(p.show!=='band') jobs.push(['card',listCardHTML(t,c.card,true),380,540]);
+    for(const [k,html,w,h] of jobs){ const blob=await htmlBlob(html,w,h); const path=`${base}_${k}.png`; const {error}=await SB.storage.from(BUCKET).upload(path,blob,{contentType:'image/png',upsert:true,cacheControl:'31536000'}); if(error) throw new Error('그림 올리기 실패: '+errKo(error.message)); U[k]=`${SB_URL}/storage/v1/object/public/${BUCKET}/${path}`; }
+    const solo=+$('#inSolo').value, um=+$('#inUntil').value, at=Date.now();
+    busy();
+    await patchLive(cf=>{ cf.instant={id,b:p.b,raw:p.raw,emph:p.emph,show:p.show,by:ME,at:new Date(at).toISOString(),soloUntil:solo<0?FAR:new Date(at+solo*60000).toISOString(),until:um?new Date(at+um*60000).toISOString():null,talk:{band:U.talkBand||null,card:U.card||null},ppt:{band:U.pptBand||null,card:U.card||null}}; },`"${p.b}"를 띄웠어요`);
+  }catch(err){ busy(); toast(err.message); }
+};
+function drawInstOn(){
+  const it=LIVE&&LIVE.instant, ph=instPhase(it);
+  if(!ph){ $('#inOn').innerHTML=''; return; }
+  const tm=s=>new Date(s).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'});
+  const sub=it.soloUntil===FAR?'끌 때까지 이것만 보여 줘요':ph==='solo'?`${tm(it.soloUntil)}까지 이것만, 그 뒤 원래 배너와 번갈아`:'원래 배너와 번갈아 나오는 중';
+  $('#inOn').innerHTML=`<div class="onbox"><div>떠 있어요: <b>${esc(it.b)}</b><small>${sub}${it.until?` · ${tm(it.until)}에 자동으로 꺼져요`:''}</small></div><button class="btn" id="inOff">끄기</button></div>`;
+  $('#inOff').onclick=()=>patchLive(c=>{ c.instant=null; },'깜짝 이벤트를 껐어요');
+}
+async function loadPresets(){ try{ const r=await readLive(PRE_ID); PRESETS=(r&&r.config&&r.config.items)||[]; }catch(e){ PRESETS=[]; } drawPresets(); }
+function drawPresets(){ $('#instPre').innerHTML=PRESETS.length?'<span class="hint">자주 쓰는 것</span>'+PRESETS.map((x,i)=>`<span class="pre" data-pre="${i}">${esc(x.name||x.b)}<i data-predel="${i}" title="지우기">×</i></span>`).join(''):'<span class="hint">자주 쓰는 이벤트는 띄운 뒤 "더 정하기 → 자주 쓰는 것에 저장"으로 남겨 두면 다음부터 한 번에 채워져요.</span>'; }
+$('#instPre').addEventListener('click',async e=>{
+  const d=e.target.closest('[data-predel]');
+  if(d){ const x=PRESETS[+d.dataset.predel]; const r=await choose(`<b>"${esc(x.name||x.b)}"을 자주 쓰는 것에서 지울까요?</b><p>팀 모두의 목록에서 지워져요.</p>`,[['go','지우기','red'],['x','그만두기']]); if(r!=='go') return; const cur=await readLive(PRE_ID); const items=((cur&&cur.config&&cur.config.items)||[]).filter(y=>y.b!==x.b); await writeLive({items},PRE_ID); PRESETS=items; drawPresets(); toast('지웠어요'); return; }
+  const c=e.target.closest('[data-pre]'); if(!c) return; const x=PRESETS[+c.dataset.pre];
+  $('#inB').value=x.b||''; $('#inS').value=x.raw||''; $('#inE').value=x.emph||''; $('#inShow').value=x.show||'both'; drawInstPv(); toast('채웠어요. 확인하고 "방송에 띄우기"를 눌러 주세요');
+});
+$('#inSave').onclick=async()=>{
+  const p=instParts(); if(!p.b){ toast('먼저 무엇을 알릴지 써 주세요'); return; }
+  try{ const cur=await readLive(PRE_ID); const items=((cur&&cur.config&&cur.config.items)||[]).filter(y=>y.b!==p.b); items.unshift({name:p.b.length>12?p.b.slice(0,12)+'…':p.b,b:p.b,raw:p.raw,emph:$('#inE').value.trim(),show:p.show,by:ME}); await writeLive({items:items.slice(0,12)},PRE_ID); PRESETS=items.slice(0,12); drawPresets(); toast('자주 쓰는 것에 저장했어요. 팀 모두에게 보여요'); }
+  catch(err){ toast(err.message); }
+};
+$('#alOff').onclick=()=>patchLive(c=>{ c.talk.alertBand=null; c.ppt.alertBand=null; },'급한 띠를 껐어요');
+$('#btnCtlRe').onclick=drawCtl;
+
+// ---------- 직전 방송으로 되돌리기 ----------
+$('#ctlUndo').onclick=async()=>{
+  const row=await readLive(); const cur=row&&row.config, pv0=cur&&cur.prev; if(!pv0){ toast('되돌릴 직전 방송이 없어요'); return; }
+  const when=new Date(pv0.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'});
+  const r=await choose(`<b>직전 방송으로 되돌릴까요?</b><p>지금: <b>${esc(cur.event)}</b> (${new Date(cur.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})} ${esc(cur.by||'')})<br>되돌릴 것: <b>${esc(pv0.event)}</b> (${when} ${esc(pv0.by||'')})</p><p class="hint">한 번 더 누르면 지금 것으로 다시 돌아올 수 있어요.</p>`,[['go','되돌리기','red'],['x','그만두기']]);
+  if(r!=='go') return;
+  try{
+    const nc=JSON.parse(JSON.stringify(pv0)); const back={...cur}; delete back.prev;
+    nc.prev=back; nc.yt=cur.yt||null; nc.reloadAt=cur.reloadAt||null; nc.by=ME; nc.at=new Date().toISOString();
+    nc.force=null; nc.hide=false; if(nc.talk) nc.talk.alertBand=null; if(nc.ppt) nc.ppt.alertBand=null; nc.instant=null;
+    const kept=keepState(nc,cur);
+    await writeLive(nc); toast('직전 방송으로 되돌렸어요 · OBS에 30초 안에 반영돼요'+(kept.length?`. 그대로 둔 것: ${kept.join(', ')}`:'')); drawCtl();
+  }catch(err){ toast('되돌리지 못했어요: '+err.message); }
+};
+// ---------- 방송 화면 새로고침 ----------
+$('#ctlReload').onclick=async()=>{
+  const r=await choose('<b>방송 화면을 새로고침할까요?</b><p>OBS 안의 소통 화면·PPT 전용 화면이 30초 안에 한 번 새로 열려요. 배너가 1~2초 사라졌다가 다시 떠요.</p>',[['go','새로고침','pri'],['x','그만두기']]);
+  if(r!=='go') return; patchLive(c=>{ c.reloadAt=new Date().toISOString(); },'방송 화면에 새로고침을 보냈어요');
+};
+// ---------- 방송 화면 연결 상태 ----------
+async function drawConn(){
+  const el=$('#ctlConn'); if(!el) return;
+  const {data,error}=await SB.rpc('banner_ping_status',{p_ch:CH}); if(error){ el.innerHTML=''; return; }
+  const ago=s=>s<60?s+'초 전':s<3600?Math.floor(s/60)+'분 전':Math.floor(s/3600)+'시간 전';
+  el.innerHTML=['talk','ppt'].map(vw=>{
+    const nm=vw==='talk'?'소통 화면':'PPT 전용 화면';
+    const o=(data||[]).find(x=>x.view===vw&&x.obs), b=(data||[]).find(x=>x.view===vw&&!x.obs&&x.age_sec<60);
+    let dot='#9CA3AF', t='OBS에서 아직 안 열렸어요';
+    if(o&&o.age_sec<=45){ dot='#16A34A'; t='OBS 연결됨 · '+ago(o.age_sec)+' 확인';
+      if(o.err){ dot='#F59E0B'; t+=' · <b style="color:#B45309">'+esc(o.err)+'</b>'; }
+      else if(LIVE&&o.ver&&o.ver!==LIVE.version){ dot='#F59E0B'; t+=' · 새 배너로 바꾸는 중'; } }
+    else if(o){ dot='#DC2626'; t='<b style="color:#B91C1C">OBS 연결 끊김</b> · 마지막 '+ago(o.age_sec); }
+    return `<div class="c"><span class="dot" style="background:${dot}"></span><b style="flex:none">${nm}</b><span>${t}${b?' <span class="hint">(브라우저 미리보기도 열려 있음)</span>':''}</span></div>`;
+  }).join('');
+}
+setInterval(()=>{ if($('#v-ctl').classList.contains('on')) drawConn(); },15000);
+// ---------- 오래된 그림 정리 (지금 판·직전 판·시험 판만 남김) ----------
+async function cleanOld(evId){
+  const B=SB.storage.from(BUCKET); const {data:fs0,error}=await B.list(evId,{limit:1000}); if(error||!fs0) return;
+  const {data:rows}=await SB.from('banner_live').select('config'); const keepTxt=JSON.stringify(rows||[])+JSON.stringify((EV&&EV.id===evId&&EV.data.pv)||{});
+  const keep=new Set([...keepTxt.matchAll(new RegExp(evId+'/(\\d{14})/','g'))].map(m=>m[1])); const pvv=EV&&EV.id===evId&&EV.data.pv&&EV.data.pv.version; if(pvv) keep.add(pvv);
+  const verMs=v=>Date.UTC(+v.slice(0,4),+v.slice(4,6)-1,+v.slice(6,8),+v.slice(8,10),+v.slice(10,12),+v.slice(12,14));
+  const olds=fs0.filter(o=>!o.id&&/^\d{14}$/.test(o.name)&&!keep.has(o.name)&&Date.now()-verMs(o.name)>30*60e3).map(o=>o.name); // 30분 안에 만든 판은 다른 사람이 올리는 중일 수 있어 남김
+  if(!keep.size) return;
+  let n=0; for(const v of olds){ const {data:files}=await B.list(evId+'/'+v,{limit:1000}); const ps=(files||[]).filter(f=>f.id).map(f=>evId+'/'+v+'/'+f.name); if(ps.length){ const {data:del}=await B.remove(ps); n+=(del||[]).length; } }
+  return {kept:[...keep],removed:n,olds};
+}
+
+
+// ---------- 실제 유튜브 화면 ----------
+let CT='cfg', YTID=null, YTP=null;
+function ytId(u){ u=String(u||'').trim(); if(/^[\w-]{11}$/.test(u)) return u; const m=u.match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|\/shorts\/)([\w-]{11})/); return m?m[1]:null; }
+const YT_ERR={2:'주소가 올바르지 않아요. 라이브 주소를 다시 복사해 주세요.',5:'이 브라우저에서 재생할 수 없어요.',100:'영상을 찾을 수 없어요. 비공개이거나 끝난 라이브일 수 있어요.',101:'이 라이브는 다른 페이지에서 재생이 막혀 있어요. 유튜브 스튜디오 → 라이브 세부정보 → "퍼가기 허용"을 켜 주세요.',150:'이 라이브는 다른 페이지에서 재생이 막혀 있어요. 유튜브 스튜디오 → 라이브 세부정보 → "퍼가기 허용"을 켜 주세요.',153:'유튜브가 이 페이지를 확인하지 못했어요(오류 153). 파일을 더블클릭해서 열면 생겨요. 웹 주소로 연 배너 키트에서 다시 봐 주세요.'};
+function ytApi(){ if(window.YT&&YT.Player) return Promise.resolve(); return ytApi.p||(ytApi.p=new Promise(res=>{ const prev=window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady=()=>{ if(prev) prev(); res(); }; const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s); })); }
+async function ytShow(){
+  const id=(LIVE&&LIVE.yt)||localStorage.getItem('rizz-banner-yt')||null;
+  if(document.activeElement!==$('#ytUrl')&&id&&!$('#ytUrl').value) $('#ytUrl').value='https://youtu.be/'+id;
+  if(CT!=='yt'){ if(YTP){ try{YTP.destroy();}catch(e){} YTP=null; YTID=null; $('#ytBox').innerHTML=''; } return; }
+  if(!id){ $('#ytBox').innerHTML='<div class="empty" style="padding:18px">방송 중인 유튜브 라이브 주소를 넣으면 시청자가 보는 화면이 여기에 떠요.</div>'; $('#ytMsg').textContent=''; YTID=null; return; }
+  if(id===YTID&&YTP) return;
+  if(YTP){ try{YTP.destroy();}catch(e){} YTP=null; }
+  YTID=id; $('#ytBox').innerHTML='<div style="position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden"><div id="ytFrame" style="position:absolute;inset:0;width:100%;height:100%"></div></div>';
+  $('#ytMsg').innerHTML=(location.protocol==='file:'?'<span style="color:#B45309;font-weight:700">파일로 연 배너 키트에서는 유튜브가 막힐 수 있어요(오류 153). 웹 주소로 열면 돼요.</span><br>':'')+'소리는 꺼져 있어요. 시청자 화면과 같아서 몇 초 늦게 보여요.';
+  try{ await ytApi(); if(YTID!==id||CT!=='yt') return;
+    YTP=new YT.Player('ytFrame',{width:'100%',height:'100%',videoId:id,playerVars:{autoplay:1,mute:1,playsinline:1,rel:0},events:{onReady:e=>{ try{ e.target.mute(); e.target.playVideo(); }catch(x){} },onError:e=>{ $('#ytMsg').innerHTML='<span style="color:#DC2626;font-weight:700">'+esc(YT_ERR[e.data]||('유튜브 화면을 띄우지 못했어요 (오류 '+e.data+')'))+'</span>'; }}});
+    const f=$('#ytFrame'); if(f&&f.tagName==='IFRAME'){ f.setAttribute('referrerpolicy','strict-origin-when-cross-origin'); }
+  }catch(err){ $('#ytMsg').textContent='유튜브 플레이어를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'; }
+}
+$('#ctlTabs').addEventListener('click',e=>{ const b=e.target.closest('[data-ct]'); if(!b) return; CT=b.dataset.ct; $$('#ctlTabs button').forEach(x=>x.classList.toggle('on',x===b)); $('#ctlMini').style.display=CT==='cfg'?'':'none'; if($('#ctlRot')) $('#ctlRot').style.display=CT==='cfg'?'':'none'; $('#ctlYt').style.display=CT==='yt'?'':'none'; ytShow(); });
+$('#ytSet').onclick=async()=>{ const id=ytId($('#ytUrl').value); if(!id){ toast('유튜브 주소에서 영상 번호를 못 찾았어요. 라이브 화면의 공유 → 복사 주소를 넣어 주세요'); return; } localStorage.setItem('rizz-banner-yt',id); const row=await readLive(); if(row){ await patchLive(c=>{ c.yt=id; },'유튜브 화면을 넣었어요. 팀 모두의 조종판에 보여요'); } else { toast('유튜브 화면을 넣었어요'); } if(LIVE) LIVE.yt=id; YTID=null; ytShow(); };
+$('#ytClear').onclick=async()=>{ localStorage.removeItem('rizz-banner-yt'); $('#ytUrl').value=''; const row=await readLive(); if(row&&row.config.yt) await patchLive(c=>{ c.yt=null; },'유튜브 화면을 뺐어요'); if(LIVE) LIVE.yt=null; ytShow(); };
+
+
+// ---------- 화면 전환 ----------
+function go(v){
+  if(v!=='ev'&&v!=='ctl'&&!EV){ toast('먼저 행사를 고르거나 만들어 주세요'); v='ev'; }
+  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  if(v==='facts') loadFacts(); if(v==='copy') drawSlots(); if(v==='pub') drawPub(); if(v==='ctl') drawCtl();
+  scrollTo(0,0);
+}
+$$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+addEventListener('resize',()=>{ clearTimeout(window._rz); window._rz=setTimeout(()=>{ if($('#v-pub').classList.contains('on')) drawScr(); },150); });
+setInterval(()=>{ if($('#v-ctl').classList.contains('on')) drawCtl(); },20000);
+
+// ---------- 시작 ----------
+async function start(code,name){
+  ME=name; localStorage.setItem('rizz-banner-me',name);
+  await connect(code,name); localStorage.setItem('rizz-banner-k',code);
+  $('#login').style.display='none'; drawWho(); aiPing(); await loadList();
+  const cur=localStorage.getItem('rizz-banner-cur'); if(cur&&LIST.some(x=>x.id===cur)) await openEv(cur); else if(LIST[0]) await openEv(LIST[0].id);
+  readLive().then(r=>{ LIVE_ID=r&&r.config&&r.config.eventId||null; drawList(); });
+}
+$('#lgName').onchange=()=>{ $('#lgName2').style.display=$('#lgName').value==='_'?'block':'none'; };
+$('#lgGo').onclick=async()=>{ const name=$('#lgName').value==='_'?$('#lgName2').value.trim():$('#lgName').value; const code=$('#lgCode').value.trim(); if(!name||!code){ $('#lgMsg').textContent='이름과 팀 코드를 넣어 주세요'; return; } $('#lgMsg').textContent='들어가는 중...'; try{ await start(code,name); }catch(err){ $('#lgMsg').textContent=err.message||'들어가지 못했어요'; } };
+(async()=>{
+  const hm=location.hash.match(/join=([^&]+)/); if(hm){ localStorage.setItem('rizz-banner-k',decodeURIComponent(hm[1])); history.replaceState(null,'',location.pathname+location.search); }
+  const code=BK.teamCode||localStorage.getItem('rizz-banner-k'), name=BK.name||ME;
+  if(code&&name){ try{ await start(code,name); return; }catch(e){} }
+  $('#login').style.display='flex';
+})();
+['500','600','700','800'].forEach(w=>document.fonts.load(`${w} 40px Pretendard`)); document.fonts.load('700 40px GmarketSans');
+</script>
+</body>
+</html>
