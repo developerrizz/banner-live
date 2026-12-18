@@ -583,9 +583,9 @@ function screenHTML(view,mode,o){
 
 // ---------- 서버 ----------
 let SB=null, ME=localStorage.getItem('rizz-banner-me')||'', LIST=[], EV=null, AI_STATE='?';
-function mkSB(){ if(!SB) SB=supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'rizz-banner-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}); return SB; }
+function mkSB(){ if(!SB) SB=supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'rizz-banner-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}); return SB; }
 async function connect(code,name){
-  mkSB(); { const s0=(await SB.auth.getSession()).data.session; if(s0&&s0.user&&s0.user.app_metadata&&s0.user.app_metadata.provider==='slack_oidc'){ await SB.auth.signOut(); } }
+  mkSB(); { const s0=(await SB.auth.getSession()).data.session; if(s0&&s0.user&&!s0.user.is_anonymous){ await SB.auth.signOut(); } }
   let ses=(await SB.auth.getSession()).data.session;
   if(!ses){ const si=await SB.auth.signInAnonymously(); if(si.error) throw si.error; }
   let j=await SB.rpc('join_banner',{code,display_name:name});
@@ -1256,7 +1256,21 @@ $('#lgName').onchange=()=>{ $('#lgName2').style.display=$('#lgName').value==='_'
 $('#lgGo').onclick=async()=>{ const name=$('#lgName').value==='_'?$('#lgName2').value.trim():$('#lgName').value; const code=$('#lgCode').value.trim(); if(!name||!code){ $('#lgMsg').textContent='이름과 배너 키트 코드를 넣어 주세요'; return; } $('#lgMsg').textContent='들어가는 중...'; try{ await start(code,name); }catch(err){ $('#lgMsg').textContent=err.message||'들어가지 못했어요'; } };
 // ---------- 슬랙으로 들어가기 ----------
 const shortName=n=>String(n||'').split('_').pop().trim()||String(n||'');
-$('#lgSlack').onclick=async()=>{ $('#lgMsg').textContent='슬랙으로 가는 중...'; mkSB(); const {error}=await SB.auth.signInWithOAuth({provider:'slack_oidc',options:{redirectTo:location.origin+location.pathname+location.search}}); if(error) $('#lgMsg').textContent='슬랙 로그인을 열지 못했어요: '+error.message; };
+const BK_SLACK_CLIENT='11440784885476.12945522166710', BK_SLACK_CB=SB_URL+'/functions/v1/banner-slack';
+$('#lgSlack').onclick=()=>{ $('#lgMsg').textContent='슬랙으로 가는 중...'; const st=Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('rizz-banner-st',st); localStorage.setItem('rizz-banner-ret',location.search); const q=new URLSearchParams({response_type:'code',scope:'openid profile email',client_id:BK_SLACK_CLIENT,redirect_uri:BK_SLACK_CB,state:st,team:'T0BCYP2S1E0'}); location.href='https://slack.com/openid/connect/authorize?'+q.toString(); };
+const isPerson=s=>!!(s&&s.user&&!s.user.is_anonymous);
+async function slackReturn(){
+  const h=new URLSearchParams(location.hash.slice(1)); const th=h.get('bk_th'), er=h.get('bk_err'); if(!th&&!er) return false;
+  const st=h.get('state'), ok=st&&st===localStorage.getItem('rizz-banner-st'); const ret=localStorage.getItem('rizz-banner-ret')||'';
+  localStorage.removeItem('rizz-banner-st'); history.replaceState(null,'',location.pathname+(location.search||ret));
+  $('#login').style.display='flex';
+  if(er||!ok){ const M={cancel:'슬랙 로그인을 취소했어요.',wrong_team:'GLOWUP RIZZ 슬랙 계정이 아니에요. 회사 슬랙 계정으로 들어와 주세요.',noemail:'슬랙에서 이메일을 받지 못했어요.'}; $('#lgMsg').textContent=!ok&&!er?'로그인 확인이 맞지 않아요. 다시 눌러 주세요.':(M[er]||('슬랙 로그인 중 문제가 생겼어요 ('+er+'). 다시 눌러 주세요.')); return 'shown'; }
+  $('#lgMsg').textContent='들어가는 중...';
+  if(SB&&(await SB.auth.getSession()).data.session) await SB.auth.signOut();
+  let r=await SB.auth.verifyOtp({token_hash:th,type:'magiclink'}); if(r.error) r=await SB.auth.verifyOtp({token_hash:th,type:'email'});
+  if(r.error){ $('#lgMsg').textContent='로그인을 마치지 못했어요. 다시 눌러 주세요. ('+errKo(r.error.message)+')'; return 'shown'; }
+  $('#lgMsg').textContent=''; await slackEnter(); return 'shown';
+}
 async function slackEnter(){
   const {data,error}=await SB.rpc('banner_slack_hello'); if(error) throw new Error(errKo(error.message));
   const st=data&&data.status;
@@ -1286,7 +1300,7 @@ document.addEventListener('click',async e=>{ if(!e.target.closest('#btnPend')) r
 });
 (async()=>{
   mkSB();
-  try{ const s1=(await SB.auth.getSession()).data.session; if(s1&&s1.user&&s1.user.app_metadata&&s1.user.app_metadata.provider==='slack_oidc'){ if(location.hash.includes('access_token')) history.replaceState(null,'',location.pathname+location.search); await slackEnter(); return; } }catch(e){ $('#login').style.display='flex'; $('#lgMsg').textContent=e.message; return; }
+  try{ if(await slackReturn()) return; const s1=(await SB.auth.getSession()).data.session; if(isPerson(s1)){ await slackEnter(); return; } }catch(e){ $('#login').style.display='flex'; $('#lgMsg').textContent=e.message; return; }
   const hm=location.hash.match(/join=([^&]+)/); if(hm){ localStorage.setItem('rizz-banner-k',decodeURIComponent(hm[1])); history.replaceState(null,'',location.pathname+location.search); }
   const code=BK.teamCode||localStorage.getItem('rizz-banner-k'), name=BK.name||ME;
   if(code&&name){ try{ await start(code,name); return; }catch(e){} }
