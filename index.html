@@ -1141,10 +1141,10 @@ $('#btnCtlRe').onclick=drawCtl;
 
 // ---------- 배너 키트 코드 바꾸기 ----------
 document.addEventListener('click',async e=>{ if(!e.target.closest('#btnCode')) return;
-  const r=await choose('<b>배너 키트 코드 바꾸기</b><p>바꾸면 새로 들어오는 사람만 새 코드를 넣어요. 이미 들어와 있는 컴퓨터는 그대로 쓸 수 있어요. 방송 화면(OBS)은 코드와 상관없어요.</p><div class="f"><label>지금 코드</label><input name="old" type="password" autocomplete="off"></div><div class="f"><label>새 코드 (6자 이상)</label><input name="nw" type="password" autocomplete="new-password"></div><div class="f"><label>새 코드 한 번 더</label><input name="nw2" type="password" autocomplete="new-password"></div>',[['go','바꾸기','pri'],['x','그만두기']]);
+  const r=await choose('<b>배너 키트 코드 바꾸기</b><p>배너 키트에 들어와 있는 사람만 바꿀 수 있어요. 바꾸면 새로 들어오는 사람만 새 코드를 넣어요. 이미 들어와 있는 컴퓨터는 그대로 쓸 수 있어요. 방송 화면(OBS)은 코드와 상관없어요.</p><div class="f"><label>새 코드 (6자 이상)</label><input name="nw" type="password" autocomplete="new-password"></div><div class="f"><label>새 코드 한 번 더</label><input name="nw2" type="password" autocomplete="new-password"></div>',[['go','바꾸기','pri'],['x','그만두기']]);
   if(r!=='go') return; const f=choose.form||{};
   if(!f.nw||f.nw!==f.nw2){ toast('새 코드 두 칸이 같지 않아요'); return; }
-  const {data,error}=await SB.rpc('set_banner_code',{old_code:(f.old||'').trim(),new_code:f.nw.trim()});
+  const {data,error}=await SB.rpc('set_banner_code',{old_code:null,new_code:f.nw.trim()});
   if(error){ toast('바꾸지 못했어요: '+errKo(error.message)); return; }
   const M={OK:'배너 키트 코드를 바꿨어요. 팀원에게 새 코드를 알려 주세요',WRONG_OLD:'지금 코드가 맞지 않아요',TOO_SHORT:'새 코드는 6자 이상으로 해 주세요',NOT_MEMBER:'먼저 배너 키트에 들어와 주세요'};
   if(data==='OK') localStorage.setItem('rizz-banner-k',f.nw.trim());
