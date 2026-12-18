@@ -315,6 +315,7 @@ pre.raw{white-space:pre-wrap;font-size:11px;background:#F9FAFB;padding:8px;borde
       <div class="f"><label>PPT 칸바 링크 (보기 링크 붙여넣기)</label>
         <div class="row" style="flex-wrap:nowrap"><input id="cvUrl" placeholder="칸바 공유 → 보기 링크 복사 → 여기에 붙여넣기" style="flex:1;min-width:0"><button class="btn" id="cvGo">읽기</button></div>
         <p class="hint" style="margin-top:6px" id="pdfInfo">아직 없어요</p>
+        <p class="hint" style="margin-top:2px" id="cvConn"></p>
         <details style="margin-top:6px"><summary class="hint" style="cursor:pointer">링크가 안 되면: PDF 올리기</summary>
         <div class="drop" id="drop" style="margin-top:8px"><b>PDF를 여기에 끌어다 놓거나 눌러서 고르기</b><br><span class="hint">칸바 공유 → 다운로드 → PDF 표준</span></div></details>
         <input type="file" id="pdfFile" accept="application/pdf" style="display:none">
@@ -326,7 +327,7 @@ pre.raw{white-space:pre-wrap;font-size:11px;background:#F9FAFB;padding:8px;borde
         <button class="btn sm" id="btnCopyEv" style="margin-left:auto">이 행사 복사</button>
         <button class="btn sm" id="btnDelEv" style="color:#B91C1C">삭제</button>
       </div>
-      <p class="hint" style="margin-top:8px">칸바 링크는 공유에서 "링크가 있는 모든 사용자: 보기 가능"이어야 읽혀요. PPT를 고쳤으면 "다시 읽기"만 누르면 돼요.</p>
+      <p class="hint" style="margin-top:8px">칸바 주소창의 링크를 그대로 붙여 넣으면 돼요. PPT를 고쳤으면 "다시 읽기"만 누르면 돼요.</p>
     </div>
   </div>
 </div>
@@ -678,7 +679,22 @@ async function readCanva(){
   try{
     const r=await fetch(SB_URL+'/functions/v1/banner-canva',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(await token())},body:JSON.stringify({url})});
     const j=await r.json().catch(()=>({}));
-    const M={EDIT_LINK:'편집 링크예요. 칸바 공유 → 액세스를 "링크가 있는 모든 사용자: 보기 가능"으로 바꾼 뒤 링크를 복사해 주세요.',NOT_PUBLIC:'링크가 공개되지 않아서 못 읽었어요. 칸바 공유 → 액세스를 "링크가 있는 모든 사용자"로 바꿔 주세요.',BAD_URL:'칸바 디자인 링크 모양이 아니에요. 공유에서 복사한 링크를 그대로 넣어 주세요.',NOT_MEMBER:'배너 키트 회원 확인이 안 돼요. 다시 들어와 주세요.'};
+    const M={EDIT_LINK:'편집 링크예요. 칸바 공유 → 액세스를 "링크가 있는 모든 사용자: 보기 가능"으로 바꾼 뒤 링크를 복사해 주세요.',NOT_PUBLIC:'링크가 공개되지 않아서 못 읽었어요. 칸바 공유 → 액세스를 "링크가 있는 모든 사용자"로 바꿔 주세요.',BAD_URL:'칸바 디자인 링크 모양이 아니에요. 공유에서 복사한 링크를 그대로 넣어 주세요.',NOT_MEMBER:'배너 키트 회원 확인이 안 돼요. 다시 들어와 주세요.',NO_ACCESS:'배너 키트가 아직 이 PPT를 볼 수 없어요. 칸바 공유 → 사용자 추가에 alsruddms55@gmail.com 을 "보기 가능"으로 넣어 주세요. PPT마다 처음 한 번만 하면 돼요.',CANVA_RECONNECT:'칸바 연결이 끊겼어요. 아래 "칸바 연결하기"를 다시 눌러 주세요.',EXPORT_FAIL:'칸바가 PDF를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.'};
+    if(j.job){
+      const t0=Date.now(); let pdfBuf=null;
+      for(let i=0;i<120&&!pdfBuf;i++){
+        busy('칸바에서 PPT를 받는 중이에요',`쪽수가 많으면 2~3분 걸려요 · ${Math.round((Date.now()-t0)/1000)}초`);
+        await new Promise(rs=>setTimeout(rs,3000));
+        const r2=await fetch(SB_URL+'/functions/v1/banner-canva',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(await token())},body:JSON.stringify({job:j.job})});
+        if((r2.headers.get('content-type')||'').includes('pdf')){ pdfBuf=await r2.arrayBuffer(); break; }
+        const j2=await r2.json().catch(()=>({})); if(j2.status==='in_progress') continue;
+        busy(); toast(M[j2.error]||('칸바에서 PPT를 못 받았어요 ('+(j2.error||r2.status)+')')); return;
+      }
+      if(!pdfBuf){ busy(); toast('칸바가 너무 오래 걸려요. 잠시 뒤 다시 읽기를 눌러 주세요'); return; }
+      const pp=await pdfText(pdfBuf,'PPT 글자를 읽는 중이에요');
+      EV.data.srcText=pp.out; EV.data.pdfName='칸바 "'+j.title+'"'; EV.data.pdfPages=pp.pages; EV.data.canva=url; EV.data.srcAt=new Date().toISOString();
+      busy(); loadEvForm(); saveSoon(); toast(`칸바 PPT ${pp.pages}쪽을 읽었어요`); return;
+    }
     if(!r.ok||j.error){ busy(); toast(M[j.error]||('칸바를 읽지 못했어요 ('+(j.error||r.status)+')')); return; }
     if(!j.blocks){ busy(); toast('링크는 열렸는데 글자를 못 찾았어요. PDF 올리기로 해 주세요'); return; }
     const budget=55000; let txt=j.text; if(txt.length>budget) txt=txt.slice(0,budget)+'…';
@@ -687,17 +703,26 @@ async function readCanva(){
   }catch(err){ busy(); toast('칸바를 읽지 못했어요: '+err.message); }
 }
 $('#cvGo').onclick=readCanva;
+async function cvCall(action){ const r=await fetch(SB_URL+'/functions/v1/banner-canva-auth',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(await token())},body:JSON.stringify({action})}); return r.json(); }
+async function cvStatus(){ try{ const st=await cvCall('status'); $('#cvConn').innerHTML=st.connected?`칸바 연결됨 (${esc(st.by||'')}) · 편집 링크도 그대로 넣으면 돼요`:'칸바 연결 안 됨: 공개 보기 링크만 읽혀요 · <a href="#" id="cvLink">칸바 연결하기</a>'; const a=$('#cvLink'); if(a) a.onclick=async e=>{ e.preventDefault(); const s2=await cvCall('start'); if(s2.url) location.href=s2.url; else toast('연결을 시작하지 못했어요'); }; }catch(e){} }
+if(/canva=ok/.test(location.hash)){ toast('칸바를 연결했어요'); history.replaceState(null,'',location.pathname); } else if(/canva=/.test(location.hash)){ toast('칸바 연결이 안 됐어요. 다시 시도해 주세요'); history.replaceState(null,'',location.pathname); }
+setTimeout(cvStatus,1500);
 $('#cvUrl').addEventListener('keydown',e=>{ if(e.key==='Enter') readCanva(); });
+async function pdfText(buf,label){
+  const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+  const pages=[];
+  for(let i=1;i<=pdf.numPages;i++){ const pg=await pdf.getPage(i); const tc=await pg.getTextContent(); const it=tc.items; const glyph=it.length>8&&it.filter(x=>x.str.length<=1).length/it.length>0.6;
+    const t=it.map(x=>x.str+(x.hasEOL?'\n':(glyph?'':' '))).join('').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim(); pages.push(t); if(i%20===0) busy(label||'PPT 글자를 읽는 중이에요',`${i} / ${pdf.numPages}쪽`); }
+  const budget=55000, per=Math.max(160,Math.floor(budget/Math.max(1,pages.length)));
+  const total=pages.reduce((a,p)=>a+p.length,0);
+  const out=pages.map((p,i)=>`[p.${i+1}] `+(total>budget&&p.length>per?p.slice(0,per)+'…':p)).filter(s=>s.length>7).join('\n');
+  return {out,pages:pdf.numPages,cut:total>budget};
+}
 async function readPdf(file){
   if(!EV){ toast('먼저 행사를 만들어 주세요'); return; }
   try{
     busy('PPT 글자를 읽는 중이에요','쪽수가 많으면 30초쯤 걸려요');
-    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
-    const pages=[];
-    for(let i=1;i<=pdf.numPages;i++){ const pg=await pdf.getPage(i); const tc=await pg.getTextContent(); const t=tc.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim(); pages.push(t); if(i%20===0) busy('PPT 글자를 읽는 중이에요',`${i} / ${pdf.numPages}쪽`); }
-    const budget=55000, per=Math.max(160,Math.floor(budget/Math.max(1,pages.length)));
-    let total=pages.reduce((a,p)=>a+p.length,0);
-    const out=pages.map((p,i)=>`[p.${i+1}] `+(total>budget&&p.length>per?p.slice(0,per)+'…':p)).filter(s=>s.length>7).join('\n');
+    const pp=await pdfText(await file.arrayBuffer()); const pdf={numPages:pp.pages}; const out=pp.out, total=pp.cut?1e9:0, budget=55000;
     EV.data.srcText=out; EV.data.pdfName=file.name; EV.data.pdfPages=pdf.numPages; EV.data.canva=''; EV.data.srcAt=new Date().toISOString();
     $('#pdfInfo').textContent=`${file.name} · ${pdf.numPages}쪽 · 글자 ${out.length.toLocaleString()}자 읽음`+(total>budget?' (쪽마다 앞부분만)':'');
     saveSoon(); toast('PPT 글자를 읽었어요');
