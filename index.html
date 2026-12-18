@@ -312,8 +312,11 @@ pre.raw{white-space:pre-wrap;font-size:11px;background:#F9FAFB;padding:8px;borde
         <div class="f"><label>&nbsp;</label><span class="hint" id="dateOut"></span></div>
       </div>
       <div class="f"><label>디자인 테마</label><div class="themes" id="themePick"></div></div>
-      <div class="f"><label>PPT 파일 (칸바에서 PDF로 받아 올리기)</label>
-        <div class="drop" id="drop"><b>PDF를 여기에 끌어다 놓거나 눌러서 고르기</b><br><span id="pdfInfo">아직 없어요</span></div>
+      <div class="f"><label>PPT 칸바 링크 (보기 링크 붙여넣기)</label>
+        <div class="row" style="flex-wrap:nowrap"><input id="cvUrl" placeholder="칸바 공유 → 보기 링크 복사 → 여기에 붙여넣기" style="flex:1;min-width:0"><button class="btn" id="cvGo">읽기</button></div>
+        <p class="hint" style="margin-top:6px" id="pdfInfo">아직 없어요</p>
+        <details style="margin-top:6px"><summary class="hint" style="cursor:pointer">링크가 안 되면: PDF 올리기</summary>
+        <div class="drop" id="drop" style="margin-top:8px"><b>PDF를 여기에 끌어다 놓거나 눌러서 고르기</b><br><span class="hint">칸바 공유 → 다운로드 → PDF 표준</span></div></details>
         <input type="file" id="pdfFile" accept="application/pdf" style="display:none">
       </div>
       <div class="f"><label>추가 자료 (슬랙 공지, 홈페이지 가격, 바뀐 가격 등 붙여넣기)</label><textarea data-k="notes" placeholder="예: 12/15 19:42 슬랙 - 정가 10만 원 인상, 할인 링크 15만 원 할인 → 4,972,000원"></textarea></div>
@@ -323,7 +326,7 @@ pre.raw{white-space:pre-wrap;font-size:11px;background:#F9FAFB;padding:8px;borde
         <button class="btn sm" id="btnCopyEv" style="margin-left:auto">이 행사 복사</button>
         <button class="btn sm" id="btnDelEv" style="color:#B91C1C">삭제</button>
       </div>
-      <p class="hint" style="margin-top:8px">칸바 링크는 로그인이 필요해서 앱이 바로 못 읽어요. 칸바에서 공유 → 다운로드 → PDF 표준으로 받아 올려 주세요.</p>
+      <p class="hint" style="margin-top:8px">칸바 링크는 공유에서 "링크가 있는 모든 사용자: 보기 가능"이어야 읽혀요. PPT를 고쳤으면 "다시 읽기"만 누르면 돼요.</p>
     </div>
   </div>
 </div>
@@ -644,14 +647,14 @@ function drawList(){
 let LIVE_ID=null;
 $('#evList').addEventListener('click',e=>{ const o=e.target.closest('[data-open]'); if(o) openEv(o.dataset.open); });
 $('#btnNew').onclick=()=>{ const id='ev'+Date.now().toString(36); EV={id,data:mergeDef({})}; loadEvForm(); saveNow(); toast('새 행사를 만들었어요'); };
-$('#btnCopyEv').onclick=()=>{ if(!EV) return; const id='ev'+Date.now().toString(36); const d=JSON.parse(JSON.stringify(EV.data)); d.name=(d.name||'')+' 복사'; d.date=''; d.pub=null; d.pv=null; d.factsEd={}; d.srcText=''; d.pdfName=''; d.pdfPages=0; d.facts.src=''; EV={id,data:mergeDef(d)}; loadEvForm(); saveNow(); toast('복사했어요. 날짜와 PPT를 새로 넣어 주세요'); };
+$('#btnCopyEv').onclick=()=>{ if(!EV) return; const id='ev'+Date.now().toString(36); const d=JSON.parse(JSON.stringify(EV.data)); d.name=(d.name||'')+' 복사'; d.date=''; d.pub=null; d.pv=null; d.factsEd={}; d.srcText=''; d.pdfName=''; d.pdfPages=0; d.canva=''; d.srcAt=''; d.facts.src=''; EV={id,data:mergeDef(d)}; loadEvForm(); saveNow(); toast('복사했어요. 날짜와 PPT를 새로 넣어 주세요'); };
 $('#btnDelEv').onclick=async()=>{ if(!EV) return; if(!confirm(`"${EV.data.name}"을 지울까요?`)) return; await SB.from('banner_events').update({deleted:true,updated_at:new Date().toISOString(),updated_by:ME}).eq('id',EV.id); LIST=LIST.filter(x=>x.id!==EV.id); EV=null; drawList(); clearEvForm(); };
 function clearEvForm(){ $$('#evForm [data-k]').forEach(el=>el.value=''); $('#pdfInfo').textContent='아직 없어요'; }
 function loadEvForm(){
   if(!EV) return; const d=EV.data;
   $$('#evForm [data-k]').forEach(el=>{ el.value=d[el.dataset.k]??''; });
   drawThemePick(); drawDateOut();
-  $('#pdfInfo').textContent=d.pdfName?`${d.pdfName} · ${d.pdfPages}쪽 · 글자 ${d.srcText.length.toLocaleString()}자 읽음`:'아직 없어요';
+  $('#pdfInfo').textContent=d.pdfName?`${d.pdfName}${d.pdfPages?` · ${d.pdfPages}쪽`:''} · 글자 ${d.srcText.length.toLocaleString()}자 읽음${d.srcAt?` (${new Date(d.srcAt).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})})`:''}`:'아직 없어요'; if(document.activeElement!==$('#cvUrl')) $('#cvUrl').value=d.canva||''; $('#cvGo').textContent=d.canva&&d.srcText?'다시 읽기':'읽기';
   $('#saveState').textContent='';
 }
 function drawDateOut(){ const v=derive(EV.data); const pf=priceFromISO(EV.data); $('#dateOut').textContent=`배너 날짜: ${v.dateLabel}`+(pf?` · 가격 배너 ${new Date(pf).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})}부터`:''); }
@@ -667,6 +670,24 @@ drop.onclick=()=>$('#pdfFile').click();
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('over');}; drop.ondragleave=()=>drop.classList.remove('over');
 drop.ondrop=e=>{ e.preventDefault(); drop.classList.remove('over'); const f=e.dataTransfer.files[0]; if(f) readPdf(f); };
 $('#pdfFile').onchange=e=>{ const f=e.target.files[0]; if(f) readPdf(f); e.target.value=''; };
+async function readCanva(){
+  if(!EV){ toast('먼저 행사를 만들어 주세요'); return; }
+  const url=$('#cvUrl').value.trim(); if(!url){ toast('칸바 보기 링크를 붙여 넣어 주세요'); return; }
+  if(!/canva\.(com|link)\//.test(url)){ toast('칸바 링크가 아니에요. 칸바 공유에서 복사한 링크를 넣어 주세요'); return; }
+  busy('칸바 PPT 글자를 읽는 중이에요','쪽수가 많으면 10초쯤 걸려요');
+  try{
+    const r=await fetch(SB_URL+'/functions/v1/banner-canva',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(await token())},body:JSON.stringify({url})});
+    const j=await r.json().catch(()=>({}));
+    const M={EDIT_LINK:'편집 링크예요. 칸바 공유 → 액세스를 "링크가 있는 모든 사용자: 보기 가능"으로 바꾼 뒤 링크를 복사해 주세요.',NOT_PUBLIC:'링크가 공개되지 않아서 못 읽었어요. 칸바 공유 → 액세스를 "링크가 있는 모든 사용자"로 바꿔 주세요.',BAD_URL:'칸바 디자인 링크 모양이 아니에요. 공유에서 복사한 링크를 그대로 넣어 주세요.',NOT_MEMBER:'배너 키트 회원 확인이 안 돼요. 다시 들어와 주세요.'};
+    if(!r.ok||j.error){ busy(); toast(M[j.error]||('칸바를 읽지 못했어요 ('+(j.error||r.status)+')')); return; }
+    if(!j.blocks){ busy(); toast('링크는 열렸는데 글자를 못 찾았어요. PDF 올리기로 해 주세요'); return; }
+    const budget=55000; let txt=j.text; if(txt.length>budget) txt=txt.slice(0,budget)+'…';
+    EV.data.srcText='[칸바: '+j.title+']\n'+txt; EV.data.pdfName='칸바 "'+j.title+'"'; EV.data.pdfPages=0; EV.data.canva=url; EV.data.srcAt=new Date().toISOString();
+    busy(); loadEvForm(); saveSoon(); toast(`칸바 PPT 글자 ${j.chars.toLocaleString()}자를 읽었어요`);
+  }catch(err){ busy(); toast('칸바를 읽지 못했어요: '+err.message); }
+}
+$('#cvGo').onclick=readCanva;
+$('#cvUrl').addEventListener('keydown',e=>{ if(e.key==='Enter') readCanva(); });
 async function readPdf(file){
   if(!EV){ toast('먼저 행사를 만들어 주세요'); return; }
   try{
@@ -677,7 +698,7 @@ async function readPdf(file){
     const budget=55000, per=Math.max(160,Math.floor(budget/Math.max(1,pages.length)));
     let total=pages.reduce((a,p)=>a+p.length,0);
     const out=pages.map((p,i)=>`[p.${i+1}] `+(total>budget&&p.length>per?p.slice(0,per)+'…':p)).filter(s=>s.length>7).join('\n');
-    EV.data.srcText=out; EV.data.pdfName=file.name; EV.data.pdfPages=pdf.numPages;
+    EV.data.srcText=out; EV.data.pdfName=file.name; EV.data.pdfPages=pdf.numPages; EV.data.canva=''; EV.data.srcAt=new Date().toISOString();
     $('#pdfInfo').textContent=`${file.name} · ${pdf.numPages}쪽 · 글자 ${out.length.toLocaleString()}자 읽음`+(total>budget?' (쪽마다 앞부분만)':'');
     saveSoon(); toast('PPT 글자를 읽었어요');
   }catch(err){ toast('PDF를 못 읽었어요: '+err.message); }
