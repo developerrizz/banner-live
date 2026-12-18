@@ -269,9 +269,9 @@ pre.raw{white-space:pre-wrap;font-size:11px;background:#F9FAFB;padding:8px;borde
 <div class="login" id="login" style="display:none">
   <div class="box">
     <h3>배너 키트 들어가기</h3>
-    <p class="hint" style="margin:0 0 12px">업무 위젯과 같은 팀 코드로 들어가요. 한 번 들어가면 이 브라우저에서는 다시 묻지 않아요.</p>
+    <p class="hint" style="margin:0 0 12px">배너 키트 코드로 들어가요. 처음에는 업무 위젯 팀 코드와 같고, 위젯 코드가 바뀌어도 이 코드는 그대로예요. 한 번 들어가면 이 브라우저에서는 다시 묻지 않아요.</p>
     <div class="f"><label>내 이름</label><select id="lgName"><option>경은</option><option>연주</option><option>예은</option><option value="_">직접 입력</option></select><input id="lgName2" placeholder="이름" style="display:none;margin-top:4px"></div>
-    <div class="f"><label>팀 코드</label><input id="lgCode" type="password" autocomplete="off"></div>
+    <div class="f"><label>배너 키트 코드</label><input id="lgCode" type="password" autocomplete="off"></div>
     <div class="row"><button class="btn pri" id="lgGo">들어가기</button><span class="hint" id="lgMsg"></span></div>
   </div>
 </div>
@@ -583,8 +583,8 @@ async function connect(code,name){
   SB=supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'rizz-banner-auth',persistSession:true,autoRefreshToken:true}});
   let ses=(await SB.auth.getSession()).data.session;
   if(!ses){ const si=await SB.auth.signInAnonymously(); if(si.error) throw si.error; }
-  let j=await SB.rpc('join_team',{code,display_name:name});
-  if(j.error||!j.data){ await SB.auth.signOut(); const si=await SB.auth.signInAnonymously(); if(si.error) throw si.error; j=await SB.rpc('join_team',{code,display_name:name}); if(j.error||!j.data) throw new Error('팀 코드가 맞지 않아요'); }
+  let j=await SB.rpc('join_banner',{code,display_name:name});
+  if(j.error||!j.data){ await SB.auth.signOut(); const si=await SB.auth.signInAnonymously(); if(si.error) throw si.error; j=await SB.rpc('join_banner',{code,display_name:name}); if(j.error||!j.data) throw new Error('배너 키트 코드가 맞지 않아요'); }
 }
 async function token(){ return (await SB.auth.getSession()).data.session?.access_token; }
 async function callAI(system,prompt,maxTokens){
@@ -631,7 +631,7 @@ async function readLive(ch=CH){ const {data}=await SB.from('banner_live').select
 async function writeLive(cfg,ch=CH){ const {error}=await SB.from('banner_live').upsert({id:ch,config:cfg,updated_at:new Date().toISOString(),updated_by:ME}); if(error) throw new Error('방송 설정을 못 바꿨어요: '+errKo(error.message)); }
 
 // ---------- 화면 1 ----------
-function drawWho(){ $('#who').innerHTML=`<b>${esc(ME)}</b>${CH!=='now'?` · 시험 채널 ${esc(CH)}`:''}<br><span class="ld ${AI_STATE==='ok'?'ok':AI_STATE==='nokey'?'warn':AI_STATE==='err'?'err':''}"></span>AI ${AI_STATE==='ok'?'연결됨':AI_STATE==='nokey'?'키 없음':AI_STATE==='err'?'연결 안 됨':'확인 중'}`; }
+function drawWho(){ $('#who').innerHTML=`<b>${esc(ME)}</b>${CH!=='now'?` · 시험 채널 ${esc(CH)}`:''}<br><span class="ld ${AI_STATE==='ok'?'ok':AI_STATE==='nokey'?'warn':AI_STATE==='err'?'err':''}"></span>AI ${AI_STATE==='ok'?'연결됨':AI_STATE==='nokey'?'키 없음':AI_STATE==='err'?'연결 안 됨':'확인 중'} · <a href="#" id="btnCode" style="color:#6B7280" onclick="return false">코드 바꾸기</a>`; }
 function drawList(){
   const L=$('#evList'); if(!LIST.length){ L.innerHTML='<div class="empty">아직 행사가 없어요. + 새 행사를 눌러 주세요.</div>'; return; }
   L.innerHTML=LIST.map(e=>{ const dp=dateParts(e.date); return `<div class="ev ${EV&&EV.id===e.id?'on':''}" data-open="${e.id}"><b>${esc(e.name||'(이름 없음)')}${LIVE_ID===e.id?'<span class="tag live">방송 중</span>':''}</b><small>${dp?`${dp.mo}/${dp.d}(${dp.w})`:'날짜 없음'} · ${THEMES[e.theme]?.name||''}${e.updated_by?` · ${esc(e.updated_by)}`:''}</small></div>`; }).join('');
@@ -1139,6 +1139,19 @@ $('#inSave').onclick=async()=>{
 $('#alOff').onclick=()=>patchLive(c=>{ c.talk.alertBand=null; c.ppt.alertBand=null; },'급한 띠를 껐어요');
 $('#btnCtlRe').onclick=drawCtl;
 
+// ---------- 배너 키트 코드 바꾸기 ----------
+document.addEventListener('click',async e=>{ if(!e.target.closest('#btnCode')) return;
+  const r=await choose('<b>배너 키트 코드 바꾸기</b><p>바꾸면 새로 들어오는 사람만 새 코드를 넣어요. 이미 들어와 있는 컴퓨터는 그대로 쓸 수 있어요. 방송 화면(OBS)은 코드와 상관없어요.</p><div class="f"><label>지금 코드</label><input name="old" type="password" autocomplete="off"></div><div class="f"><label>새 코드 (6자 이상)</label><input name="nw" type="password" autocomplete="new-password"></div><div class="f"><label>새 코드 한 번 더</label><input name="nw2" type="password" autocomplete="new-password"></div>',[['go','바꾸기','pri'],['x','그만두기']]);
+  if(r!=='go') return; const f=choose.form||{};
+  if(!f.nw||f.nw!==f.nw2){ toast('새 코드 두 칸이 같지 않아요'); return; }
+  const {data,error}=await SB.rpc('set_banner_code',{old_code:(f.old||'').trim(),new_code:f.nw.trim()});
+  if(error){ toast('바꾸지 못했어요: '+errKo(error.message)); return; }
+  const M={OK:'배너 키트 코드를 바꿨어요. 팀원에게 새 코드를 알려 주세요',WRONG_OLD:'지금 코드가 맞지 않아요',TOO_SHORT:'새 코드는 6자 이상으로 해 주세요',NOT_MEMBER:'먼저 배너 키트에 들어와 주세요'};
+  if(data==='OK') localStorage.setItem('rizz-banner-k',f.nw.trim());
+  toast(M[data]||('바꾸지 못했어요 ('+data+')'));
+});
+
+
 // ---------- 직전 방송으로 되돌리기 ----------
 $('#ctlUndo').onclick=async()=>{
   const row=await readLive(); const cur=row&&row.config, pv0=cur&&cur.prev; if(!pv0){ toast('되돌릴 직전 방송이 없어요'); return; }
@@ -1232,7 +1245,7 @@ async function start(code,name){
   readLive().then(r=>{ LIVE_ID=r&&r.config&&r.config.eventId||null; drawList(); });
 }
 $('#lgName').onchange=()=>{ $('#lgName2').style.display=$('#lgName').value==='_'?'block':'none'; };
-$('#lgGo').onclick=async()=>{ const name=$('#lgName').value==='_'?$('#lgName2').value.trim():$('#lgName').value; const code=$('#lgCode').value.trim(); if(!name||!code){ $('#lgMsg').textContent='이름과 팀 코드를 넣어 주세요'; return; } $('#lgMsg').textContent='들어가는 중...'; try{ await start(code,name); }catch(err){ $('#lgMsg').textContent=err.message||'들어가지 못했어요'; } };
+$('#lgGo').onclick=async()=>{ const name=$('#lgName').value==='_'?$('#lgName2').value.trim():$('#lgName').value; const code=$('#lgCode').value.trim(); if(!name||!code){ $('#lgMsg').textContent='이름과 배너 키트 코드를 넣어 주세요'; return; } $('#lgMsg').textContent='들어가는 중...'; try{ await start(code,name); }catch(err){ $('#lgMsg').textContent=err.message||'들어가지 못했어요'; } };
 (async()=>{
   const hm=location.hash.match(/join=([^&]+)/); if(hm){ localStorage.setItem('rizz-banner-k',decodeURIComponent(hm[1])); history.replaceState(null,'',location.pathname+location.search); }
   const code=BK.teamCode||localStorage.getItem('rizz-banner-k'), name=BK.name||ME;
